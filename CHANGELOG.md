@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0 - prepared on 13 December 2026, not yet released
+## 1.2.0 - 13 December 2026 (https://doi.org/10.5281/zenodo.25164756)
 
 - Mineral background: class counts for all IMA-approved mineral species with a space group
   (RRUFF IMA Mineral List, 13 December 2026; 5,639 species): 478 Sohncke (8.5%), 772

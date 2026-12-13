@@ -8,7 +8,7 @@ Repository: https://github.com/sathishbot-arch/chiral-space-group-audit
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25156384.svg)](https://doi.org/10.5281/zenodo.25156384)
 
-Version 1.2.0 (the files behind the Acta Cryst. B manuscript: 42 phases, mineral background, original scripts): DOI to be added after release  
+Version 1.2.0 (the files behind the Acta Cryst. B manuscript: 42 phases, mineral background, original scripts): https://doi.org/10.5281/zenodo.25164756  
 Version 1.1.0 (40 biomineral phases, no mineral background): https://doi.org/10.5281/zenodo.25157738  
 Version 1.0.0 (first release; 23 curated biomineral phases): https://doi.org/10.5281/zenodo.25156385  
 All versions (always the latest): https://doi.org/10.5281/zenodo.25156384  
