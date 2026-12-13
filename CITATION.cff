@@ -12,15 +12,15 @@ authors:
     given-names: Sathish-Kumar
     orcid: "https://orcid.org/0000-0001-5145-6962"
     affiliation: "Instituto Politécnico Nacional (IPN), CICATA Altamira, Mexico"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/sathishbot-arch/chiral-space-group-audit"
-doi: "10.5281/zenodo.25156385"
+doi: "10.5281/zenodo.25156384"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25156384"
-    description: "All versions (concept DOI)"
+    description: "All versions (concept DOI); each release has its own version DOI on Zenodo"
 keywords:
   - Sohncke space groups
   - chirality
