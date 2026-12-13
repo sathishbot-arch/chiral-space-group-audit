@@ -1,0 +1,7 @@
+property,allowed_point_groups,pdb_entries,pdb_n,pdb_share,biomineral_phases,biomineral_n,biomineral_share,biomineral_wilson_lo,biomineral_wilson_hi,which_phases
+Sohncke space group (chiral crystal structure),"1, 2, 3, 4, 6, 222, 32, 422, 622, 23, 432",206387,206456,0.9996657883519975,2,23,0.08695652173913043,0.024180004484220335,0.2679598107574366,Monohydrocalcite; Bassanite
+Optical activity,"11 chiral classes + m, mm2, -4, -42m",206389,206456,0.9996754756461426,4,23,0.17391304347826086,0.06978653563062565,0.3713764764022614,Monohydrocalcite; Brushite; Struvite; Bassanite
+Piezoelectricity,all non-centrosymmetric classes except 432,204742,206456,0.9916979889177355,6,23,0.2608695652173913,0.1254861604498634,0.4647000483742537,Monohydrocalcite; Brushite; Whitlockite; Struvite; Ferrihydrite; Bassanite
+"SHG, general symmetry",same classes as piezoelectricity,204742,206456,0.9916979889177355,6,23,0.2608695652173913,0.1254861604498634,0.4647000483742537,Monohydrocalcite; Brushite; Whitlockite; Struvite; Ferrihydrite; Bassanite
+"SHG, Kleinman symmetry","as above, also excluding 422 and 622",176760,206456,0.8561630565350486,6,23,0.2608695652173913,0.1254861604498634,0.4647000483742537,Monohydrocalcite; Brushite; Whitlockite; Struvite; Ferrihydrite; Bassanite
+Pyroelectricity (polar),"1, 2, m, mm2, 3, 3m, 4, 4mm, 6, 6mm",84401,206456,0.408808656566048,6,23,0.2608695652173913,0.1254861604498634,0.4647000483742537,Monohydrocalcite; Brushite; Whitlockite; Struvite; Ferrihydrite; Bassanite

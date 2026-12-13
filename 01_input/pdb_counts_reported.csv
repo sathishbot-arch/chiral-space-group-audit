@@ -1,0 +1,33 @@
+dataset,item,type,count,source
+all_entries,Sohncke,class,206387,Manuscript Table 1 (RCSB Search API 30 Nov 2026)
+all_entries,Centrosymmetric,class,66,Manuscript Table 1
+all_entries,Noncentro_nonSohncke,class,3,Manuscript Table 1
+all_entries,Unparsed,class,2,Manuscript Table 1
+all_entries,P-1,centro_group,36,Manuscript Section 3.1
+all_entries,P21/c,centro_group,10,Manuscript Section 3.1
+all_entries,C2/c,centro_group,5,Manuscript Section 3.1
+all_entries,P21/n,centro_group,5,Manuscript Section 3.1
+all_entries,I41/a,centro_group,4,Manuscript Section 3.1
+all_entries,R-3:H,centro_group,2,Manuscript Section 3.1
+all_entries,P-3,centro_group,2,Manuscript Section 3.1
+all_entries,Pbca,centro_group,2,Manuscript Section 3.1
+all_entries,I-42d,noncentro_group,1,Manuscript Section 3.1
+all_entries,I-4c2,noncentro_group,1,Manuscript Section 3.1
+all_entries,P31c,noncentro_group,1,Manuscript Section 3.1
+all_entries,P212121,top_group,46600,Manuscript Section 3.1
+all_entries,P21,top_group,35310,Manuscript Section 3.1
+all_entries,C2,top_group,21508,Manuscript Section 3.1
+all_entries,C2221,top_group,10242,Manuscript Section 3.1
+all_entries,P21212,top_group,8968,Manuscript Section 3.1
+all_entries,P1,top_group,8414,Manuscript Section 3.1
+all_entries,Enantiomorphic_Sohncke,subclass,46214,Manuscript Section 3.1
+all_entries,Orthorhombic,crystal_system,74115,Manuscript Section 3.1
+all_entries,Monoclinic,crystal_system,58334,Manuscript Section 3.1
+all_entries,Tetragonal,crystal_system,24969,Manuscript Section 3.1
+all_entries,Trigonal,crystal_system,20935,Manuscript Section 3.1
+all_entries,Hexagonal,crystal_system,15437,Manuscript Section 3.1
+all_entries,Triclinic,crystal_system,8450,Manuscript Section 3.1
+all_entries,Cubic,crystal_system,4216,Manuscript Section 3.1
+dedup_30pct,Sohncke,class,23649,Manuscript Section 3.1
+dedup_30pct,Centrosymmetric,class,9,Manuscript Section 3.1
+dedup_30pct,Noncentro_nonSohncke,class,0,Manuscript Section 3.1 (implied: 23658-23649-9)

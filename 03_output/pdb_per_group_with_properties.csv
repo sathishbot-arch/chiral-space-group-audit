@@ -1,0 +1,91 @@
+sg_number,sg_hm,point_group,crystal_system,cls,enantiomorphic,polar_pyroelectric,piezoelectric_allowed,shg_allowed,shg_kleinman_allowed,optical_activity_allowed,symbol_in_pdb,count
+19,P 21 21 21,222,orthorhombic,Sohncke,False,False,True,True,True,True,P 21 21 21,46600
+4,P 1 21 1,2,monoclinic,Sohncke,False,True,True,True,True,True,P 1 21 1,35310
+5,C 1 2 1,2,monoclinic,Sohncke,False,True,True,True,True,True,C 1 2 1,21508
+20,C 2 2 21,222,orthorhombic,Sohncke,False,False,True,True,True,True,C 2 2 21,10242
+18,P 21 21 2,222,orthorhombic,Sohncke,False,False,True,True,True,True,P 21 21 2,8968
+1,P 1,1,triclinic,Sohncke,False,True,True,True,True,True,P 1,8414
+96,P 43 21 2,422,tetragonal,Sohncke,True,False,True,True,False,True,P 43 21 2,7759
+92,P 41 21 2,422,tetragonal,Sohncke,True,False,True,True,False,True,P 41 21 2,6194
+154,P 32 2 1,32,trigonal,Sohncke,True,False,True,True,True,True,P 32 2 1,6186
+152,P 31 2 1,32,trigonal,Sohncke,True,False,True,True,True,True,P 31 2 1,5870
+23,I 2 2 2,222,orthorhombic,Sohncke,False,False,True,True,True,True,I 2 2 2,4591
+178,P 61 2 2,622,hexagonal,Sohncke,True,False,True,True,False,True,P 61 2 2,3255
+179,P 65 2 2,622,hexagonal,Sohncke,True,False,True,True,False,True,P 65 2 2,2793
+146,R 3,3,trigonal,Sohncke,False,True,True,True,True,True,H 3,2638
+155,R 3 2,32,trigonal,Sohncke,False,False,True,True,True,True,H 3 2,2484
+78,P 43,4,tetragonal,Sohncke,True,True,True,True,True,True,P 43,2241
+169,P 61,6,hexagonal,Sohncke,True,True,True,True,True,True,P 61,2140
+170,P 65,6,hexagonal,Sohncke,True,True,True,True,True,True,P 65,2091
+18,P 21 21 2,222,orthorhombic,Sohncke,False,False,True,True,True,True,P 2 21 21,1640
+173,P 63,6,hexagonal,Sohncke,False,True,True,True,True,True,P 63,1486
+97,I 4 2 2,422,tetragonal,Sohncke,False,False,True,True,False,True,I 4 2 2,1292
+144,P 31,3,trigonal,Sohncke,True,True,True,True,True,True,P 31,1246
+76,P 41,4,tetragonal,Sohncke,True,True,True,True,True,True,P 41,1229
+98,I 41 2 2,422,tetragonal,Sohncke,False,False,True,True,False,True,I 41 2 2,1123
+79,I 4,4,tetragonal,Sohncke,False,True,True,True,True,True,I 4,1097
+94,P 42 21 2,422,tetragonal,Sohncke,False,False,True,True,False,True,P 42 21 2,1074
+145,P 32,3,trigonal,Sohncke,True,True,True,True,True,True,P 32,1051
+182,P 63 2 2,622,hexagonal,Sohncke,False,False,True,True,False,True,P 63 2 2,1003
+5,C 1 2 1,2,monoclinic,Sohncke,False,True,True,True,True,True,I 1 2 1,980
+198,P 21 3,23,cubic,Sohncke,False,False,True,True,True,True,P 21 3,919
+197,I 2 3,23,cubic,Sohncke,False,False,True,True,True,True,I 2 3,887
+150,P 3 2 1,32,trigonal,Sohncke,False,False,True,True,True,True,P 3 2 1,705
+90,P 4 21 2,422,tetragonal,Sohncke,False,False,True,True,False,True,P 4 21 2,660
+180,P 62 2 2,622,hexagonal,Sohncke,True,False,True,True,False,True,P 62 2 2,649
+95,P 43 2 2,422,tetragonal,Sohncke,True,False,True,True,False,True,P 43 2 2,645
+18,P 21 21 2,222,orthorhombic,Sohncke,False,False,True,True,True,True,P 21 2 21,617
+181,P 64 2 2,622,hexagonal,Sohncke,True,False,True,True,False,True,P 64 2 2,602
+80,I 41,4,tetragonal,Sohncke,False,True,True,True,True,True,I 41,597
+91,P 41 2 2,422,tetragonal,Sohncke,True,False,True,True,False,True,P 41 2 2,546
+209,F 4 3 2,432,cubic,Sohncke,False,False,False,False,False,True,F 4 3 2,501
+199,I 21 3,23,cubic,Sohncke,False,False,True,True,True,True,I 21 3,482
+24,I 21 21 21,222,orthorhombic,Sohncke,False,False,True,True,True,True,I 21 21 21,458
+21,C 2 2 2,222,orthorhombic,Sohncke,False,False,True,True,True,True,C 2 2 2,450
+3,P 1 2 1,2,monoclinic,Sohncke,False,True,True,True,True,True,P 1 2 1,447
+172,P 64,6,hexagonal,Sohncke,True,True,True,True,True,True,P 64,422
+168,P 6,6,hexagonal,Sohncke,False,True,True,True,True,True,P 6,420
+171,P 62,6,hexagonal,Sohncke,True,True,True,True,True,True,P 62,384
+213,P 41 3 2,432,cubic,Sohncke,True,False,False,False,False,True,P 41 3 2,329
+143,P 3,3,trigonal,Sohncke,False,True,True,True,True,True,P 3,311
+22,F 2 2 2,222,orthorhombic,Sohncke,False,False,True,True,True,True,F 2 2 2,275
+17,P 2 2 21,222,orthorhombic,Sohncke,False,False,True,True,True,True,P 2 2 21,229
+211,I 4 3 2,432,cubic,Sohncke,False,False,False,False,False,True,I 4 3 2,210
+151,P 31 1 2,32,trigonal,Sohncke,True,False,True,True,True,True,P 31 1 2,209
+212,P 43 3 2,432,cubic,Sohncke,True,False,False,False,False,True,P 43 3 2,192
+177,P 6 2 2,622,hexagonal,Sohncke,False,False,True,True,False,True,P 6 2 2,192
+153,P 32 1 2,32,trigonal,Sohncke,True,False,True,True,True,True,P 32 1 2,181
+196,F 2 3,23,cubic,Sohncke,False,False,True,True,True,True,F 2 3,166
+75,P 4,4,tetragonal,Sohncke,False,True,True,True,True,True,P 4,165
+214,I 41 3 2,432,cubic,Sohncke,False,False,False,False,False,True,I 41 3 2,149
+77,P 42,4,tetragonal,Sohncke,False,True,True,True,True,True,P 42,146
+210,F 41 3 2,432,cubic,Sohncke,False,False,False,False,False,True,F 41 3 2,124
+195,P 2 3,23,cubic,Sohncke,False,False,True,True,True,True,P 2 3,114
+93,P 42 2 2,422,tetragonal,Sohncke,False,False,True,True,False,True,P 42 2 2,105
+207,P 4 3 2,432,cubic,Sohncke,False,False,False,False,False,True,P 4 3 2,102
+89,P 4 2 2,422,tetragonal,Sohncke,False,False,True,True,False,True,P 4 2 2,88
+208,P 42 3 2,432,cubic,Sohncke,False,False,False,False,False,True,P 42 3 2,41
+5,C 1 2 1,2,monoclinic,Sohncke,False,True,True,True,True,True,B 1 1 2,36
+2,P -1,-1,triclinic,Centrosymmetric,False,False,False,False,False,False,P -1,36
+149,P 3 1 2,32,trigonal,Sohncke,False,False,True,True,True,True,P 3 1 2,33
+16,P 2 2 2,222,orthorhombic,Sohncke,False,False,True,True,True,True,P 2 2 2,18
+17,P 2 2 21,222,orthorhombic,Sohncke,False,False,True,True,True,True,P 21 2 2,15
+5,C 1 2 1,2,monoclinic,Sohncke,False,True,True,True,True,True,I 1 21 1,14
+4,P 1 21 1,2,monoclinic,Sohncke,False,True,True,True,True,True,P 1 1 21,11
+14,P 1 21/c 1,2/m,monoclinic,Centrosymmetric,False,False,False,False,False,False,P 1 21/c 1,10
+17,P 2 2 21,222,orthorhombic,Sohncke,False,False,True,True,True,True,P 2 21 2,8
+146,R 3,3,trigonal,Sohncke,False,True,True,True,True,True,R 3,8
+155,R 3 2,32,trigonal,Sohncke,False,False,True,True,True,True,R 3 2,8
+5,C 1 2 1,2,monoclinic,Sohncke,False,True,True,True,True,True,C 1 21 1,6
+15,C 1 2/c 1,2/m,monoclinic,Centrosymmetric,False,False,False,False,False,False,C 1 2/c 1,5
+14,P 1 21/c 1,2/m,monoclinic,Centrosymmetric,False,False,False,False,False,False,P 1 21/n 1,5
+88,I 41/a,4/m,tetragonal,Centrosymmetric,False,False,False,False,False,False,I 41/a,4
+5,C 1 2 1,2,monoclinic,Sohncke,False,True,True,True,True,True,A 1 2 1,2
+97,I 4 2 2,422,tetragonal,Sohncke,False,False,True,True,False,True,F 4 2 2,2
+148,R -3,-3,trigonal,Centrosymmetric,False,False,False,False,False,False,H -3,2
+147,P -3,-3,trigonal,Centrosymmetric,False,False,False,False,False,False,P -3,2
+18,P 21 21 2,222,orthorhombic,Sohncke,False,False,True,True,True,True,P 21 21 2 A,2
+61,P b c a,mmm,orthorhombic,Centrosymmetric,False,False,False,False,False,False,P b c a,2
+122,I -4 2 d,-42m,tetragonal,Noncentro_nonSohncke,False,False,True,True,True,True,I -4 2 d,1
+120,I -4 c 2,-42m,tetragonal,Noncentro_nonSohncke,False,False,True,True,True,True,I -4 c 2,1
+159,P 3 1 c,3m,trigonal,Noncentro_nonSohncke,False,True,True,True,True,False,P 3 1 c,1

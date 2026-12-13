@@ -1,0 +1,5 @@
+axis,group,n,median_A,min_A,max_A,reported_p,reported_cliffs_delta,source
+a,enamel,12,9.4585,9.4343,9.4623,0.006,0.96,Manuscript Section 3.4 (Wilson et al. 1999 via COD 9002217-9002228)
+a,synthetic,4,9.4202,9.4081,9.4394,0.006,0.96,Manuscript Section 3.4 (COD 9002213-9002216)
+c,enamel,12,6.8813,,,0.32,-0.38,Manuscript Section 3.4
+c,synthetic,4,6.8847,,,0.32,-0.38,Manuscript Section 3.4

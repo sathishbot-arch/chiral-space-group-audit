@@ -1,0 +1,9 @@
+# Tested on 12 Dec 2026 with Python 3.13 and the versions in 03_output/software_versions.json
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+statsmodels>=0.14
+gemmi>=0.7
+matplotlib>=3.9
+openpyxl>=3.1
+requests>=2.31

@@ -1,0 +1,124 @@
+# Data dictionary
+
+All tables are UTF-8 CSV files with a header row. Cell lengths are in ångström (Å). Shares are fractions between 0 and 1 unless the column name says percent.
+
+Space-group classes used throughout (`cls`, `space_group_class`):
+
+| Value | Meaning |
+|---|---|
+| `Sohncke` | One of the 65 space groups with rotations, screw rotations and translations only. A crystal structure in such a group is chiral. |
+| `Noncentro_nonSohncke` | No inversion centre, but at least one mirror, glide or rotoinversion (73 groups). |
+| `Centrosymmetric` | Contains an inversion centre (92 groups). |
+
+Property flags (`True`/`False`, decided by the point group):
+
+| Column | Allowed when the point group is |
+|---|---|
+| `enantiomorphic` | the space group is one of the 22 that form 11 enantiomorphic pairs |
+| `polar_pyroelectric` | 1, 2, m, mm2, 3, 3m, 4, 4mm, 6, 6mm |
+| `piezoelectric_allowed` | non-centrosymmetric and not 432 |
+| `shg_allowed` | same as `piezoelectric_allowed` (general symmetry) |
+| `shg_kleinman_allowed` | as above, and not 422 or 622 (Kleinman symmetry) |
+| `optical_activity_allowed` | one of the 11 chiral classes, or m, mm2, -4, -42m |
+
+## 01_input
+
+### pdb_counts_reported.csv
+Counts of protein-containing X-ray entries in the PDB as reported in the paper (RCSB Search API, 30 November 2026).
+
+| Column | Description |
+|---|---|
+| `dataset` | `all_entries` (206,458 entries) or `dedup_30pct` (one entry per 30% sequence cluster, 23,658 entries) |
+| `item` | Class, space group or crystal system the count refers to |
+| `type` | `class`, `centro_group`, `noncentro_group`, `top_group`, `subclass` or `crystal_system` |
+| `count` | Number of entries |
+| `source` | Where in the paper the number appears |
+
+### pdb_per_group_counts.csv
+One row per space-group symbol exactly as stored in the PDB (91 symbols). Written by `fetch_original_data.py` on 30 November 2026.
+
+| Column | Description |
+|---|---|
+| `symbol` | Hermann–Mauguin symbol as stored in the PDB (`symmetry.space_group_name_H_M`) |
+| `count` | Number of protein-containing X-ray entries with that symbol |
+
+`pdb_per_group_counts_TEMPLATE.csv` shows the expected format only.
+
+### biominerals_curated.csv
+The curated biomineral list (27 phases; Table 2 of the paper).
+
+| Column | Description |
+|---|---|
+| `phase` | Mineral or phase name |
+| `formula` | Chemical formula |
+| `sg_symbol_as_reported` | Space-group symbol as given in the source; `amorphous` or `disputed` where there is none |
+| `sg_number` | Space-group number (1–230); empty for amorphous and unresolved phases |
+| `status` | `crystalline`, `crystalline_model` (space group depends on a structural model), `amorphous` or `unresolved` |
+| `example_occurrence` | Where the phase occurs in organisms |
+| `structure_reference` | Source of the space group |
+| `occurrence_reference` | Source of the biological occurrence |
+| `verification_note` | How the row was checked, alternatives, and open points |
+
+Only rows with status `crystalline` or `crystalline_model` enter the counts (23 phases).
+
+### biomineral_candidates_TO_VERIFY.csv
+Phases suggested for a fuller list. None is verified and none enters the analysis.
+
+### cod_origin_counts.csv
+Entries of the Crystallography Open Database for the curated phases, by origin (Table 3).
+
+| Column | Description |
+|---|---|
+| `origin` | `Biogenic`, `Geogenic_or_unspecified` or `Synthetic` (keyword rules in the paper, Section 2.4) |
+| `phases` | Number of phases with at least one entry of that origin |
+| `entries` | Number of entries, theoretical entries removed |
+| `sohncke`, `noncentro_nonsohncke`, `centrosymmetric` | Entries per space-group class |
+| `source` | Where in the paper the numbers appear |
+| `independent_studies` | Number of separate studies behind the entries (counted for biogenic entries only) |
+| `independent_studies_note` | Which studies |
+
+### enamel_cells_raw.csv
+Unit cells of the 16 apatite refinements of Wilson *et al.* (1999), read from the COD CIF files.
+
+| Column | Description |
+|---|---|
+| `cod_id` | COD identifier (9002213–9002228) |
+| `group` | `synthetic` (4 samples) or `enamel` (12 human enamel samples) |
+| `a_A`, `c_A` | Cell lengths *a* and *c* in Å |
+| `space_group` | Space group in the CIF |
+| `note` | Provenance |
+
+`enamel_cell_summary.csv` holds the medians and ranges as first reported; `enamel_cells_raw_TEMPLATE.csv` is an empty template.
+
+### references_check.csv
+One row per reference of the paper (64).
+
+| Column | Description |
+|---|---|
+| `ref_id` | Short key; `NEW_` and `R2_` mark references added in the first and second revision |
+| `citation_in_manuscript`, `doi_in_manuscript` | As cited |
+| `status` | `VERIFIED (PubMed)`, `VERIFIED (Crossref)`, `NEW ... VERIFIED`, or `NO DOI FOUND (Crossref search)` |
+| `registry`, `pmid`, `doi_from_registry`, `title_from_registry` | What the registry returned |
+| `authors_volume_pages_match` | Result of comparing the citation with the registry record |
+| `note` | What was read of the source, and open points |
+| `checked_on` | Date of the check |
+
+## 03_output (written by `chiral_validation.py`)
+
+| File | Content |
+|---|---|
+| `space_groups_230_properties.csv` | The 230 space groups with number, symbol, point group, crystal system, class and property flags |
+| `pdb_per_group_with_properties.csv` | `pdb_per_group_counts.csv` joined to the class and property flags (`symbol_in_pdb`, `count` added) |
+| `pdb_point_group_counts.csv` | PDB entries per point group |
+| `biominerals_with_symmetry_properties.csv` | The 23 crystalline phases with class and property flags |
+| `proportions_and_CIs.csv` | Every proportion in the paper: `k`, `n`, `estimate`, Wilson and Clopper–Pearson 95% limits |
+| `hypothesis_tests.csv` | Tests with `family` (`exploratory` = Holm-adjusted together; `descriptive` = not adjusted), contingency `table`, `p_value`, `effect`, `p_holm`, `significant_after_holm` |
+| `sensitivity_scenarios.csv` | Class counts, Sohncke share with Wilson limits, number of polar phases and exact binomial p values against backgrounds of 5, 10, 15 and 20% for eight scenarios |
+| `power_analysis.csv` | Sample sizes and power for the mineral tests |
+| `table4_property_map.csv` | Table 4 of the paper |
+| `enamel_cell_summary_from_raw.csv` | Medians and ranges recomputed from the 16 cells |
+| `consistency_checks.csv` | 38 checks: `check`, `expected`, `observed`, `result` (PASS/FAIL), `note` |
+| `run_summary.json`, `run_log.txt`, `software_versions.json` | Summary of the last run and the library versions used |
+| `fetch_log.txt` | Log of the PDB/COD download of 30 November 2026 |
+| `Fig1_…png` to `Fig4_…png` | Figures 1–4 at 600 dpi |
+| `non_sohncke_pdb_entries.csv` | Present only after `classify_non_sohncke_pdb.py` has been run: one row per non-Sohncke PDB entry with `proposed_class` and the hand-checked `final_class` |

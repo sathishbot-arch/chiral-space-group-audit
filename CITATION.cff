@@ -1,0 +1,29 @@
+# AUTHOR: after Zenodo assigns the DOI, fill in the three lines marked TODO and delete these comment lines.
+cff-version: 1.2.0
+message: "If you use this data or code, please cite the paper and this repository."
+type: software
+title: "Chiral molecules, achiral space groups: data and code for a symmetry audit of protein crystals and biominerals"
+abstract: >-
+  Input tables, analysis scripts and result tables for a comparison of space-group
+  symmetry in protein crystals (Protein Data Bank) and biominerals, and of the
+  physical properties that this symmetry allows (optical activity, piezoelectricity,
+  second-harmonic generation, pyroelectricity).
+authors:
+  - family-names: Kamaraj
+    given-names: Sathish-Kumar
+    orcid: "https://orcid.org/0000-0001-5145-6962"
+    affiliation: "Instituto Politécnico Nacional (IPN), CICATA Altamira, Mexico"
+version: "1.0.0"
+date-released: "2026-12-12"   # TODO: date of the GitHub release
+license: MIT
+repository-code: "https://github.com/YOUR-USER/chiral-space-group-audit"   # TODO
+doi: "10.5281/zenodo.0000000"   # TODO: DOI from Zenodo
+keywords:
+  - Sohncke space groups
+  - chirality
+  - biomineralization
+  - protein crystallography
+  - piezoelectricity
+  - second-harmonic generation
+  - Protein Data Bank
+  - Crystallography Open Database

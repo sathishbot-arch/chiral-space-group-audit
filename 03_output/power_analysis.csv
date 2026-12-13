@@ -1,0 +1,9 @@
+question,n_required_per_group,p_value,power
+"Two groups of phases, 10% vs 20% Sohncke (normal approx.)",199.0,,
+"One group vs known 10% background, detect 20% (exact binomial)",83.0,,
+"One group vs known 10% background, detect 0% vs 10% (exact binomial)",34.0,,
+p value for 0 Sohncke phases of 23 vs 10% background (exact binomial),,0.1617424751152015,
+Power with n=23 phases vs 10% background if true share = 0.25,,,0.5315305140904628
+Power with n=23 phases vs 10% background if true share = 0.30,,,0.7312464243912274
+Power with n=23 phases vs 10% background if true share = 0.35,,,0.8690534758591375
+Power with n=23 phases vs 10% background if true share = 0.40,,,0.946031429016637

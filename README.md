@@ -1,0 +1,88 @@
+# Chiral molecules, achiral space groups
+
+Data, code and results for the paper
+
+> Kamaraj, S.-K. *Chiral molecules, achiral space groups: a symmetry audit of protein crystals and biominerals.* (manuscript in preparation, 2026)
+
+<!-- AUTHOR: after the first Zenodo release, replace the two lines below with your badge and DOI. -->
+DOI of this repository: `10.5281/zenodo.XXXXXXX` (to be assigned)
+Paper DOI: to be added after publication
+
+## What the study asks
+
+Proteins and biominerals both crystallize in the presence of chiral biological molecules. Does that chirality show up in the space group of the crystal?
+
+- **Proteins (positive control).** 206,387 of 206,456 protein-containing X-ray entries in the Protein Data Bank with a valid space-group symbol (99.97%; 30 November 2026) are in the 65 Sohncke space groups.
+- **Biominerals.** Of 23 curated crystalline biominerals, 17 are centrosymmetric, 4 are polar but achiral and 2 are in Sohncke groups (8.7%; Wilson 95% CI 2.4–26.8%): monohydrocalcite (P3₁) and bassanite (I2), both hydrated, metastable phases. The share is compatible with the roughly 10% reported for all minerals.
+- **Symmetry-allowed properties.** Piezoelectricity is allowed in 99.2% of protein entries and second-harmonic generation under Kleinman symmetry in 85.6%, but in only 6 of 23 biominerals (26.1%).
+- **Biogenic vs geological entries.** All 14 biogenic entries found in the Crystallography Open Database have the space group of their geological counterparts; enamel apatite has a longer *a* axis than synthetic apatite from the same study.
+
+## Folder layout
+
+| Folder / file | Content |
+|---|---|
+| `01_input/` | Input tables: PDB counts per class and per space group, the curated biomineral table with sources, COD counts by origin, the 16 apatite cells, the reference check |
+| `02_scripts/chiral_validation.py` | All statistics, 38 consistency checks and Figures 1–4 |
+| `02_scripts/build_workbook.py` | Builds `Supplementary_Workbook_S1_Chiral_Templating.xlsx` |
+| `02_scripts/fetch_original_data.py` | Downloads the per-space-group PDB counts (RCSB Search API) and the 16 COD cells |
+| `02_scripts/classify_non_sohncke_pdb.py` | Lists and pre-classifies the PDB protein entries outside the Sohncke groups |
+| `02_scripts/check_references.py` | Checks the reference list against Crossref |
+| `03_output/` | Every result table (CSV), `run_summary.json`, `run_log.txt`, `software_versions.json`, figures (600 dpi PNG) |
+| `Supplementary_Workbook_S1_Chiral_Templating.xlsx` | All tables in one Excel file, with live formulas for the confidence intervals |
+| `docs/DATA_DICTIONARY.md` | Column-by-column description of every table |
+
+## Reproduce the results
+
+Python 3.10 or later.
+
+```bash
+git clone https://github.com/<your-user>/chiral-space-group-audit.git
+cd chiral-space-group-audit
+python -m venv .venv
+# Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cd 02_scripts
+python chiral_validation.py        # tables, checks and figures -> ../03_output
+python build_workbook.py --public  # Excel workbook -> repository root
+```
+
+`chiral_validation.py` needs no internet access: it reads only `01_input/`. It ends by printing a summary; `"checks_failed": []` means that all 38 consistency checks passed. The run takes a few seconds.
+
+The two download scripts are optional. The PDB grows every week, so a fresh download will not give the counts of 30 November 2026 that the paper reports; the snapshot used in the paper is `01_input/pdb_per_group_counts.csv`.
+
+## Method in brief
+
+1. Every space-group symbol is parsed with [gemmi](https://gemmi.readthedocs.io) and placed in one of three classes: Sohncke (65 groups), non-centrosymmetric non-Sohncke (73) or centrosymmetric (92).
+2. The point group of each space group decides whether optical activity, piezoelectricity, second-harmonic generation (under general and under Kleinman symmetry) and pyroelectricity are allowed.
+3. Proportions carry Wilson 95% confidence intervals (Clopper–Pearson as a check). Tests are exact (Fisher, binomial, Mann–Whitney); Holm adjustment covers the three exploratory tests on minerals.
+4. A sensitivity analysis recounts the biomineral classes under seven alternative treatments of disputed phases and four assumed background rates.
+
+## Data sources
+
+- Protein Data Bank counts: RCSB PDB Search API, queried 30 November 2026 (Berman *et al.*, 2000; Rose *et al.*, 2021). PDB archive data are in the public domain (CC0 1.0).
+- Cell parameters and entry counts for minerals: Crystallography Open Database (Gražulis *et al.*, 2012), public domain; enamel and synthetic apatite cells are COD 9002213–9002228 (Wilson *et al.*, 1999).
+- Space groups of biominerals: mineral reference data and the primary reports listed per row in `01_input/biominerals_curated.csv`.
+
+## Known limits
+
+- The biomineral list is a selection of 27 phases from more than 60 biogenic minerals on record; 23 have an agreed space group.
+- The space groups of bassanite, monohydrocalcite and calcium carbonate hemihydrate each have a competing description; none changes the class of a phase (see the sensitivity table).
+- Only 14 database entries could be labelled biogenic, from two studies.
+- The 10% background for all minerals is a literature value (Avnir, 2024).
+
+## How to cite
+
+Please cite the paper and this repository (see `CITATION.cff`; GitHub shows a "Cite this repository" button).
+
+## Licence
+
+Code: MIT (`LICENSE`). Tables, figures and documentation: CC BY 4.0 (`LICENSE-DATA.md`).
+
+## Use of AI tools
+
+AI assistants (Grok; Claude, Anthropic) were used to help write and check the code, to verify references and to help draft text. The author checked all code and numbers and is responsible for the content.
+
+## Contact
+
+Sathish-Kumar Kamaraj, Instituto Politécnico Nacional (IPN), CICATA Altamira, Mexico. ORCID: https://orcid.org/0000-0001-5145-6962
+<!-- AUTHOR: add your e-mail address here. -->

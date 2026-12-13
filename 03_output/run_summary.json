@@ -1,0 +1,34 @@
+{
+  "revision": "R2",
+  "n_biominerals": 23,
+  "sohncke": 2,
+  "noncentro_nonsohncke": 4,
+  "centro": 17,
+  "sohncke_phases": [
+    "Monohydrocalcite",
+    "Bassanite"
+  ],
+  "biomineral_property_counts": {
+    "optical_activity_allowed": 4,
+    "piezoelectric_allowed": 6,
+    "shg_allowed": 6,
+    "shg_kleinman_allowed": 6,
+    "polar_pyroelectric": 6,
+    "enantiomorphic": 1
+  },
+  "pdb_total": 206458,
+  "pdb_parsed": 206456,
+  "pdb_property_counts": {
+    "optical_activity_allowed": 206389,
+    "piezoelectric_allowed": 204742,
+    "shg_allowed": 204742,
+    "shg_kleinman_allowed": 176760,
+    "polar_pyroelectric": 84401,
+    "enantiomorphic": 46214
+  },
+  "pdb_point_group_422": 19488,
+  "pdb_point_group_622": 8494,
+  "pdb_point_group_432": 1648,
+  "checks_total": 38,
+  "checks_failed": []
+}

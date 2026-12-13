@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+# Office and OS clutter
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+# Not for the public repository: manuscript drafts and the author's working notes
+04_manuscript/
+01_input/author_todo.csv
+01_input/revision_log_R1.csv
+01_input/revision_log_R2.csv
+# Logs of the optional download scripts
+03_output/check_references_log.txt
+03_output/classify_non_sohncke_log.txt
