@@ -16,6 +16,11 @@ version: "1.0.0"
 date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/sathishbot-arch/chiral-space-group-audit"
+doi: "10.5281/zenodo.25156385"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25156384"
+    description: "All versions (concept DOI)"
 keywords:
   - Sohncke space groups
   - chirality

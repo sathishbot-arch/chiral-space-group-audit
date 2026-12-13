@@ -4,8 +4,12 @@ Data, code and results for the paper
 
 > Kamaraj, S.-K. *Chiral molecules, achiral space groups: a symmetry audit of protein crystals and biominerals.* (manuscript in preparation, 2026)
 
-Repository: https://github.com/sathishbot-arch/chiral-space-group-audit  
-Archived copy: each release is archived at Zenodo, which assigns the DOI (shown on the repository page)  
+Repository: https://github.com/sathishbot-arch/chiral-space-group-audit
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25156384.svg)](https://doi.org/10.5281/zenodo.25156384)
+
+Archived copy of version 1.0.0 (the files behind the manuscript): https://doi.org/10.5281/zenodo.25156385  
+All versions (always the latest): https://doi.org/10.5281/zenodo.25156384  
 Paper DOI: to be added after publication
 
 ## What the study asks
