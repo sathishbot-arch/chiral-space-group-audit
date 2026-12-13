@@ -1,7 +1,7 @@
 {
   "title": "Chiral molecules, achiral space groups: data and code for a symmetry audit of protein crystals and biominerals",
   "upload_type": "software",
-  "description": "<p>Input tables, analysis scripts and result tables for the paper <em>Chiral molecules, achiral space groups: a symmetry audit of protein crystals and biominerals</em> (S.-K. Kamaraj).</p><p>The package compares space-group symmetry in protein crystals (206,458 protein-containing X-ray entries of the Protein Data Bank, 30 November 2026) and in 23 curated crystalline biominerals, and maps which physical properties (optical activity, piezoelectricity, second-harmonic generation, pyroelectricity) that symmetry allows. One script (<code>02_scripts/chiral_validation.py</code>) reads the input tables in <code>01_input</code> and writes every result table, 43 consistency checks and Figures 1-4 to <code>03_output</code>.</p><p>Code is released under the MIT licence; tables, figures and documentation under CC BY 4.0.</p>",
+  "description": "<p>Input tables, analysis scripts and result tables for the paper <em>Chiral molecules, achiral space groups: a symmetry audit of protein crystals and biominerals</em> (S.-K. Kamaraj).</p><p>The package compares space-group symmetry in protein crystals (206,458 protein-containing X-ray entries of the Protein Data Bank, 30 November 2026) and in the 40 crystalline phases of a published list of biogenic minerals (Weiner &amp; Dove, 2003), each entry classified by explicit rules, and maps which physical properties (optical activity, piezoelectricity, second-harmonic generation, pyroelectricity) that symmetry allows. One script (<code>02_scripts/chiral_validation.py</code>) reads the input tables in <code>01_input</code> and writes every result table, 53 consistency checks and Figures 1-4 to <code>03_output</code>.</p><p>Code is released under the MIT licence; tables, figures and documentation under CC BY 4.0.</p>",
   "creators": [
     {
       "name": "Kamaraj, Sathish-Kumar",
@@ -23,7 +23,7 @@
     "Protein Data Bank",
     "Crystallography Open Database"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "eng",
   "notes": "AI assistants (Grok; Claude, Anthropic) were used to help write and check the code and to verify references. The author checked all code and numbers."
 }

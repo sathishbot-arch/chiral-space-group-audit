@@ -21,6 +21,11 @@ share,PDB non-Sohncke entries: Designed peptide with internal symmetry or mixed 
 share,PDB non-Sohncke entries: Racemic (keywords),3,69,0.043478260869565216,,,,,
 share,PDB non-Sohncke entries: No statement: inspect,2,69,0.028985507246376812,,,,,
 share,"PDB non-Sohncke entries: Short peptide, no statement",1,69,0.014492753623188406,,,,,
+share,"PDB non-Sohncke entries, after follow-up: Racemic, quasi-racemic or heterochiral (title)",47,69,0.6811594202898551,,,,,
+share,"PDB non-Sohncke entries, after follow-up: Designed peptide with internal symmetry or mixed chirality",16,69,0.2318840579710145,,,,,
+share,"PDB non-Sohncke entries, after follow-up: Racemic (keywords)",3,69,0.043478260869565216,,,,,
+share,"PDB non-Sohncke entries, after follow-up: Racemic or quasi-racemic (inferred)",2,69,0.028985507246376812,,,,,
+share,"PDB non-Sohncke entries, after follow-up: Racemic (primary citation)",1,69,0.014492753623188406,,,,,
 proportion,Biominerals: Sohncke,2,23,0.08695652173913043,0.024180004484220335,0.2679598107574366,0.010709966037875884,0.28037933590941094,
 proportion,Biominerals: centrosymmetric,17,23,0.7391304347826086,0.5352999516257462,0.8745138395501364,0.5159480295975618,0.8977138660846415,
 proportion,Biominerals: non-centro non-Sohncke (all polar),4,23,0.17391304347826086,0.06978653563062565,0.3713764764022614,0.04950764530579343,0.38781188995479754,
@@ -33,6 +38,19 @@ proportion,Biominerals: polar_pyroelectric,6,23,0.2608695652173913,0.12548616044
 proportion,Biominerals: enantiomorphic,1,23,0.043478260869565216,0.007716666143453163,0.20991155070258882,0.0011001686304414997,0.21948660745348042,Monohydrocalcite
 proportion,AS FIRST SUBMITTED (n=22): Sohncke,1,22,0.045454545454545456,0.008069427621263836,0.2179804583865734,0.0011501475265735751,0.22844439766763344,Original numbers - superseded
 proportion,FIRST REVISION (n=21): Sohncke,1,21,0.047619047619047616,0.008455987809826385,0.2266936007412257,0.0012048834483635127,0.23815990993682107,Before bassanite and CCHH were added - superseded
+proportion,Full list (n=40): Sohncke,2,40,0.05,0.013820667386148358,0.16503877369140968,0.006113646599350838,0.16919686395941763,Monohydrocalcite; Bassanite
+proportion,Full list (n=40): centrosymmetric,32,40,0.8,0.652426936536005,0.895000102745623,0.6435219813207653,0.9094775906000093,
+proportion,Full list (n=40): non-centro non-Sohncke,6,40,0.15,0.07061187717320357,0.2907232436648971,0.05710225815452586,0.2983526668395765,Brushite; Whitlockite; Struvite; Sphalerite; Wurtzite; Ferrihydrite
+proportion,Full list (n=40): lacking inversion centre,8,40,0.2,0.10499989725437704,0.3475730634639951,0.09052240939999068,0.3564780186792346,
+proportion,Full list (n=40): optical_activity_allowed,4,40,0.1,0.03957952868260635,0.23051775227522303,0.027925415294219307,0.23663739987609989,Monohydrocalcite; Brushite; Struvite; Bassanite
+proportion,Full list (n=40): piezoelectric_allowed,8,40,0.2,0.10499989725437704,0.3475730634639951,0.09052240939999068,0.3564780186792346,Monohydrocalcite; Brushite; Whitlockite; Struvite; Sphalerite; Wurtzite; Ferrihydrite; Bassanite
+proportion,Full list (n=40): shg_allowed,8,40,0.2,0.10499989725437704,0.3475730634639951,0.09052240939999068,0.3564780186792346,Monohydrocalcite; Brushite; Whitlockite; Struvite; Sphalerite; Wurtzite; Ferrihydrite; Bassanite
+proportion,Full list (n=40): shg_kleinman_allowed,8,40,0.2,0.10499989725437704,0.3475730634639951,0.09052240939999068,0.3564780186792346,Monohydrocalcite; Brushite; Whitlockite; Struvite; Sphalerite; Wurtzite; Ferrihydrite; Bassanite
+proportion,Full list (n=40): polar_pyroelectric,7,40,0.175,0.0874541374603592,0.3194999033178772,0.07338272935208517,0.32779013336158586,Monohydrocalcite; Brushite; Whitlockite; Struvite; Wurtzite; Ferrihydrite; Bassanite
+proportion,Full list (n=40): enantiomorphic,1,40,0.025,0.004426831502681396,0.12881368963474096,0.0006327449320494191,0.13158585848276574,Monohydrocalcite
+proportion,Published list only (n=38): Sohncke,1,38,0.02631578947368421,0.004660587685768797,0.13494876115952134,0.0006660362042023656,0.13809902979242009,
+proportion,Phases outside the core set (n=17): Sohncke,0,17,0.0,0.0,0.18431813500885186,0.0,0.1950643229690932,
+proportion,Phases outside the core set (n=17): lacking inversion centre,2,17,0.11764705882352941,0.03287977376379267,0.3433635059488588,0.014579316840302493,0.3644091621012503,Sphalerite; Wurtzite
 proportion,COD biogenic: non-centrosymmetric entries,0,14,0.0,2.7755575615628914e-17,0.21531080273763586,0.0,0.2316357616501165,
 proportion,COD geogenic or unspecified: non-centrosymmetric entries,11,246,0.044715447154471545,0.02514906389334979,0.07828236395161806,0.02253007760647095,0.07859831811863045,
 proportion,COD synthetic: non-centrosymmetric entries,16,93,0.17204301075268819,0.10876563861184961,0.2613388523485359,0.10165730762881546,0.26429894504712304,

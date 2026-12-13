@@ -1,6 +1,10 @@
 test,family,table,p_value,effect,note,p_holm,significant_after_holm
 "Fisher exact: Sohncke share, proteins (30% clusters) vs biominerals",descriptive,"[[23649, 9], [2, 21]]",2.5594915542248477e-63,Cohen h = 2.50,Expected from first principles; shown to size the contrast only,,
-Exact binomial: biomineral Sohncke share vs 10% background,exploratory,2/23 vs p0=0.10,1.0,Cohen h = -0.04,"Background: about 600 Sohncke species, roughly 10% of minerals (Avnir, 2024)",1.0,False
+Exact binomial: Sohncke share of the core set (23 phases) vs 10% background,descriptive,2/23 vs p0=0.10,1.0,Cohen h = -0.04,"Subset of the full list; main test of revision R2, kept as a sensitivity case",,
+Exact binomial: Sohncke share of the full list (40 phases) vs 10% background,exploratory,2/40 vs p0=0.10,0.42908079305224295,Cohen h = -0.19,"Background: about 600 Sohncke species, roughly 10% of minerals (Avnir, 2024)",0.6329670329670329,False
+"Fisher exact: Sohncke share, proteins (30% clusters) vs full biomineral list",descriptive,"[[23649, 9], [2, 38]]",3.300067587133437e-110,Cohen h = 2.65,Expected from first principles; shown to size the contrast only,,
+"Fisher exact: Sohncke phases, core set vs the other phases of the full list",descriptive,"[[2, 21], [0, 17]]",0.49871794871794883,Cohen h = 0.60,Selection check: do the well-studied phases differ from the rest of the list?,,
+"Fisher exact: phases lacking an inversion centre, core set vs the other phases of the full list",descriptive,"[[6, 17], [2, 15]]",0.42843248106406007,Cohen h = 0.37,Selection check: do the well-studied phases differ from the rest of the list?,,
 "Fisher exact: non-centro entries, biogenic vs Geogenic_or_unspecified",descriptive,"[[0, 14], [11, 235]]",1.0,,"Entry level; the 14 biogenic entries come from 2 studies, so entries are not independent",,
 "Fisher exact: non-centro entries, biogenic vs Synthetic",descriptive,"[[0, 14], [16, 77]]",0.1224087143293576,,"Entry level; the 14 biogenic entries come from 2 studies, so entries are not independent",,
 "Mann-Whitney exact (a axis, enamel vs synthetic apatite)",exploratory,"n=12,4; U=47",0.002197802197802198,Cliff delta = 0.96,Re-analysis of Wilson et al. (1999) cells stored in COD 9002213-9002228,0.006593406593406593,True

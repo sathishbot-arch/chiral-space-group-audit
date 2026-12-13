@@ -137,3 +137,17 @@ One row per reference of the paper (64).
 | `fetch_log.txt` | Log of the PDB/COD download of 30 November 2026 |
 | `Fig1_…png` to `Fig4_…png` | Figures 1–4 at 600 dpi |
 | `non_sohncke_pdb_entries.csv` | The 71 PDB entries of `non_sohncke_pdb_entries_raw.csv` with `class_from_metadata` (assigned from the deposited title, keywords and entity types), `basis`, and empty columns `final_class`, `checked_by`, `comment` for a later hand check |
+
+## Added in version 1.1.0
+
+### `01_input/weiner_dove_2003_table1.csv`
+The 56 entries of Table 1 of Weiner & Dove (2003), names and group headings as printed (`row`, `heading_in_table`, `name_as_printed`, `source`, `transcription_note`). Formulas were not transcribed.
+
+### `01_input/biominerals_systematic.csv`
+One row per list entry, plus bassanite and calcium carbonate hemihydrate. `decision` is `classified`, `merged`, `amorphous`, `excluded`, `unresolved` or `not_verified`; `reason` explains every decision other than a plain classification. `sg_symbol`, `sg_number` and `structure_source` are filled for classified rows. `core_phase` names the row of `biominerals_curated.csv` for the 23 phases of the core set.
+
+### `01_input/non_sohncke_pdb_manual_review.csv`
+Follow-up of the three PDB entries whose metadata carry no statement (`pdb_id`, `final_class`, `stated_in_entry`, `basis`, `source`, `doi`, `checked_on`, `checked_by`). Two classes are inferences and are labelled as such.
+
+### `03_output/biominerals_systematic_with_properties.csv`, `biominerals_systematic_by_group.csv`, `bayes_sohncke_share.csv`
+Symmetry class and property flags of the 40 classified phases; class counts by group heading; Jeffreys posterior of the Sohncke share (median, 95% credible interval, posterior probabilities). `non_sohncke_pdb_entries.csv` has a new column `class_final` (metadata class, replaced by the follow-up class where there is one). In `sensitivity_scenarios.csv`, S0-S7 refer to the core set and E0-E8 to the full list.

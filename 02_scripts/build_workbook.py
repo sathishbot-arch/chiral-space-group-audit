@@ -19,7 +19,7 @@ from openpyxl.comments import Comment
 ROOT = Path(__file__).resolve().parents[1]
 IN, OUT = ROOT / "01_input", ROOT / "03_output"
 DEST = ROOT / "Supplementary_Workbook_S1_Chiral_Templating.xlsx"
-WORKING = ["author_todo.csv", "revision_log_R2.csv", "revision_log_R1.csv"]
+WORKING = ["author_todo.csv", "revision_log_R3.csv", "revision_log_R2.csv", "revision_log_R1.csv"]
 PUBLIC = "--public" in sys.argv or not all((IN / f).exists() for f in WORKING)
 
 F = "Arial"
@@ -102,7 +102,9 @@ lines = [
     ("Consistency_Checks - live arithmetic checks on the manuscript's numbers and the script-level checks (PASS/FAIL).", BLACK),
     ("Stats_Live - proportions with live Wilson and Clopper-Pearson 95% CIs and Cohen's h (change k or n and everything updates).", BLACK),
     ("Hypothesis_Tests - Fisher, exact binomial and exact Mann-Whitney tests; Holm adjustment over the three exploratory tests.", BLACK),
-    ("Sensitivity - biomineral counts under seven alternative treatments of disputed phases and four background rates.", BLACK),
+    ("Biominerals_Systematic - every entry of the published list of biogenic minerals (Weiner & Dove 2003, Table 1) with its decision, space group, class and source; the 40 classified phases are the full list.", BLACK),
+    ("List_By_Group, Bayes_Sohncke - classes of the full list by mineral group; Jeffreys posterior of the Sohncke share.", BLACK),
+    ("Sensitivity - biomineral counts under alternative treatments of disputed phases (S0-S7: core set; E0-E8: full list) and four background rates.", BLACK),
     ("Power - sample sizes and power for the mineral tests.", BLACK),
     ("Biominerals - the 23 curated crystalline phases with space group, point group, sources and symmetry-allowed properties; live counts.", BLACK),
     ("Property_Map - Table 4 of the manuscript (proteins vs biominerals), with SHG under general and under Kleinman symmetry.", BLACK),
@@ -135,6 +137,8 @@ if not PUBLIC:
     for i in range(r + 1, r + 1 + len(todo)):
         p = ws.cell(row=i, column=2)
         p.fill = FAIL if p.value == "HIGH" else WARN if p.value == "MEDIUM" else PASS
+    log3 = pd.read_csv(IN / "revision_log_R3.csv").fillna("")
+    df_sheet("Revision_Log_R3", log3, [26, 34, 48, 62, 62], title="Third revision (13 Dec 2026, version for Acta Cryst. B): what changed")
     log2 = pd.read_csv(IN / "revision_log_R2.csv").fillna("")
     ws, r = df_sheet("Revision_Log_R2", log2, [12, 34, 48, 62, 62],
                      title="Revision R2 (12 Dec 2026): changes keyed to the review report; all are tracked in the Word file")
@@ -363,16 +367,16 @@ df_sheet("PDB_PointGroups", pd.read_csv(OUT / "pdb_point_group_counts.csv"), [14
 ns_file = OUT / "non_sohncke_pdb_entries.csv"
 if ns_file.exists():
     nsd = pd.read_csv(ns_file).fillna("")
-    ws, r = df_sheet("NonSohncke_PDB", nsd, [8, 12, 22, 44, 30, 12, 10, 10, 26, 22, 70, 40, 14, 14, 30],
+    ws, r = df_sheet("NonSohncke_PDB", nsd, [8, 12, 22, 44, 40, 30, 12, 10, 10, 26, 22, 70, 40, 34, 40, 90],
                      title="PDB protein X-ray entries outside the Sohncke groups, classified from deposition metadata (Supplementary Table S2)",
-                     note="class_from_metadata is assigned by chiral_validation.py from the deposited title, keywords and entity types. Yellow rows carry no statement and should be opened by hand.")
+                     note="class_from_metadata is assigned by chiral_validation.py from the deposited title, keywords and entity types. class_final adds the follow-up of three entries (01_input/non_sohncke_pdb_manual_review.csv); yellow cells are inferred, not stated by the depositors.")
     for i in range(r + 1, r + 1 + len(nsd)):
-        c = ws[f"{col(nsd, 'class_from_metadata')}{i}"]
-        if "no statement" in str(c.value).lower():
+        c = ws[f"{col(nsd, 'class_final')}{i}"]
+        if "inferred" in str(c.value).lower() or "no statement" in str(c.value).lower():
             c.fill = YELLOW
-    n0, n1 = r + 1, r + len(nsd); L = col(nsd, "class_from_metadata")
+    n0, n1 = r + 1, r + len(nsd); L = col(nsd, "class_final")
     ws.cell(row=n1 + 2, column=1, value="Counts").font = BOLD
-    for k, lab in enumerate(sorted(nsd.class_from_metadata.unique())):
+    for k, lab in enumerate(sorted(nsd.class_final.unique())):
         ws.cell(row=n1 + 3 + k, column=3, value=lab).font = BLACK
         ws.cell(row=n1 + 3 + k, column=4, value=f'=COUNTIF({L}{n0}:{L}{n1},"{lab}")').font = BLACK
 else:
@@ -384,6 +388,21 @@ else:
     widths(ws, [120])
 sg = pd.read_csv(OUT / "space_groups_230_properties.csv")
 df_sheet("SpaceGroups_230", sg, [8, 16, 8, 14, 22, 12, 12, 12, 10, 12, 12], title="All 230 space groups: class and symmetry-allowed properties (gemmi 0.7.5)")
+
+# ------------------------------------------------------------------ systematic list (revision R3)
+sysd = pd.read_csv(IN / "biominerals_systematic.csv")
+sysc = pd.read_csv(OUT / "biominerals_systematic_with_properties.csv")[["phase", "cls", "point_group", "polar_pyroelectric", "piezoelectric_allowed", "optical_activity_allowed", "in_core_set"]]
+sysd = sysd.merge(sysc, on="phase", how="left").drop(columns=["core_phase"])
+sysd = sysd[["list_row", "list_source", "heading_in_list", "name_as_printed", "phase", "decision", "reason", "sg_symbol", "sg_number", "cls", "point_group",
+             "polar_pyroelectric", "piezoelectric_allowed", "optical_activity_allowed", "in_core_set", "structure_source"]].fillna("")
+ws, r = df_sheet("Biominerals_Systematic", sysd, [7, 26, 24, 34, 30, 12, 60, 14, 8, 22, 9, 9, 9, 9, 9, 90],
+                 title="Full biomineral list: every entry of Weiner & Dove (2003), Table 1, plus the two phases recognised later (input 01_input/biominerals_systematic.csv; classes by chiral_validation.py)")
+for row in ws.iter_rows(min_row=3):
+    if str(row[5].value) == "classified" and str(row[9].value) == "Sohncke":
+        for c in row[:10]: c.fill = WARN
+df_sheet("List_By_Group", pd.read_csv(OUT / "biominerals_systematic_by_group.csv"), [32, 10, 22, 16, 9], title="Full list: space-group classes by group heading of the published list")
+df_sheet("Bayes_Sohncke", pd.read_csv(OUT / "bayes_sohncke_share.csv").round(4), [22, 9, 6, 16, 12, 12, 22, 20, 20, 20, 24],
+         title="Sohncke share of biominerals: posterior under a Jeffreys Beta(0.5, 0.5) prior")
 
 wb.save(DEST)
 print("saved", DEST.name, "with", len(wb.sheetnames), "sheets")

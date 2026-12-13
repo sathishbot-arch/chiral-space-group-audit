@@ -7,3 +7,10 @@ Power with n=23 phases vs 10% background if true share = 0.25,,,0.53153051409046
 Power with n=23 phases vs 10% background if true share = 0.30,,,0.7312464243912274
 Power with n=23 phases vs 10% background if true share = 0.35,,,0.8690534758591375
 Power with n=23 phases vs 10% background if true share = 0.40,,,0.946031429016637
+p value for 0 Sohncke phases of 40 vs 10% background (exact binomial),,0.03027618835587907,
+Power with n=40 phases vs 10% background if true share = 0.20,,,0.4070057926511882
+Power with n=40 phases vs 10% background if true share = 0.25,,,0.700177756870296
+Power with n=40 phases vs 10% background if true share = 0.30,,,0.8889914614307783
+Power with n=40 phases vs 10% background if true share = 0.35,,,0.9697455151575379
+Power with n=40 phases vs 10% background if true share = 0.01,,,0.6689717587763675
+Power with n=40 phases vs 10% background if true share = 0.02,,,0.445700483803731

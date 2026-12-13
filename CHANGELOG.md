@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0 - 13 December 2026
+
+State of the analysis for the manuscript prepared for Acta Crystallographica Section B.
+
+- Biominerals: every entry of the published list of biogenic minerals (Weiner & Dove, 2003,
+  Table 1; 56 entries) has a decision in `01_input/biominerals_systematic.csv`. Forty phases
+  have a space group (the full list); the 23 phases of version 1.0.0 are the core set inside it.
+  Full list: 2 Sohncke, 6 non-centrosymmetric achiral, 32 centrosymmetric phases.
+- PDB: the three entries without a statement in their metadata were followed up
+  (`01_input/non_sohncke_pdb_manual_review.csv`); two are racemic by inference only.
+- Statistics: Jeffreys posterior of the Sohncke share, selection check (core set against the
+  rest of the list), scenarios E0-E8, power for 40 phases. Table 4 and Figures 1 and 4 use the full list.
+- Space groups read in the papers: Swainson (2008) in full; Ballirano et al. (2001) first page.
+- 53 consistency checks, all passing.
+
 ## 1.0.0 - first public release (13 December 2026)
 
 State of the analysis after the second revision of the manuscript.

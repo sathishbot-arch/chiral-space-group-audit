@@ -1,0 +1,59 @@
+list_row,list_source,heading_in_list,name_as_printed,phase,decision,reason,sg_symbol,sg_number,structure_source,core_phase
+1.0,"Weiner & Dove (2003), Table 1",Carbonates,Calcite,Calcite,classified,,R-3c,167,see biominerals_curated.csv: Mineral reference data (AMCSD),Calcite (incl. Mg-calcite)
+2.0,"Weiner & Dove (2003), Table 1",Carbonates,Mg-calcite,Calcite,merged,compositional variety of calcite with the same structure; counted once with calcite,,,,
+3.0,"Weiner & Dove (2003), Table 1",Carbonates,Aragonite,Aragonite,classified,,Pmcn (=Pnma),62,see biominerals_curated.csv: Mineral reference data (AMCSD),Aragonite
+4.0,"Weiner & Dove (2003), Table 1",Carbonates,Vaterite,Vaterite,unresolved,no agreed space group; used only in a sensitivity scenario,,,,Vaterite
+5.0,"Weiner & Dove (2003), Table 1",Carbonates,Monohydrocalcite,Monohydrocalcite,classified,,P31,144,see biominerals_curated.csv: Swainson (2008); Effenberger (1981),Monohydrocalcite
+6.0,"Weiner & Dove (2003), Table 1",Carbonates,Protodolomite,Protodolomite,excluded,"poorly ordered Ca-Mg carbonate, not a single defined crystalline phase",,,,
+7.0,"Weiner & Dove (2003), Table 1",Carbonates,Hydrocerussite,Hydrocerussite,classified,,R-3m,166,"Martinetto et al. (2002), Acta Cryst. C58, i82-i84 (R-3m, a = 5.2465, c = 23.702 A, as quoted by mindat.org); Siidra et al. (2018), AMCSD 0020726 (R-3m). Handbook of Mineralogy gives 'n.d.'",
+8.0,"Weiner & Dove (2003), Table 1",Carbonates,Amorphous calcium carbonate (at least 5 forms),Amorphous calcium carbonate,amorphous,no space group,,,,Amorphous calcium carbonate
+9.0,"Weiner & Dove (2003), Table 1",Phosphates,Octacalcium phosphate,Octacalcium phosphate,classified,,P-1,2,see biominerals_curated.csv: Mineral reference data,Octacalcium phosphate
+10.0,"Weiner & Dove (2003), Table 1",Phosphates,Brushite,Brushite,classified,,Ia,9,see biominerals_curated.csv: Mineral reference data (AMCSD),Brushite
+11.0,"Weiner & Dove (2003), Table 1",Phosphates,Francolite,Fluorapatite (carbonate-bearing),classified,,P63/m,176,see biominerals_curated.csv: Mineral reference data (AMCSD),Fluorapatite
+12.0,"Weiner & Dove (2003), Table 1",Phosphates,Carbonated-hydroxylapatite (dahllite),Hydroxylapatite (carbonated),classified,,P63/m,176,see biominerals_curated.csv: Kay et al. (1964),Hydroxyapatite (carbonated)
+13.0,"Weiner & Dove (2003), Table 1",Phosphates,Whitlockite,Whitlockite,classified,,R3c,161,see biominerals_curated.csv: Mineral reference data (AMCSD),Whitlockite
+14.0,"Weiner & Dove (2003), Table 1",Phosphates,Struvite,Struvite,classified,,Pmn21,31,see biominerals_curated.csv: Mineral reference data (AMCSD),Struvite
+15.0,"Weiner & Dove (2003), Table 1",Phosphates,Vivianite,Vivianite,classified,,C2/m,12,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Monoclinic. Point Group: 2/m. Space Group: C2/m'",
+16.0,"Weiner & Dove (2003), Table 1",Phosphates,Amorphous calcium phosphate (at least 6 forms),Amorphous calcium phosphate,amorphous,no space group,,,,Amorphous calcium phosphate
+17.0,"Weiner & Dove (2003), Table 1",Phosphates,Amorphous calcium pyrophosphate,Amorphous calcium pyrophosphate,amorphous,no space group,,,,
+18.0,"Weiner & Dove (2003), Table 1",Sulfates,Gypsum,Gypsum,classified,,I2/a (=C2/c),15,see biominerals_curated.csv: Mineral reference data (AMCSD),Gypsum
+19.0,"Weiner & Dove (2003), Table 1",Sulfates,Barite,Baryte,classified,,Pnma,62,see biominerals_curated.csv: Mineral reference data (AMCSD),Baryte
+20.0,"Weiner & Dove (2003), Table 1",Sulfates,Celestite,Celestine,classified,,Pnma,62,see biominerals_curated.csv: Mineral reference data (AMCSD),Celestine
+21.0,"Weiner & Dove (2003), Table 1",Sulfates,Jarosite,Jarosite,classified,,R-3m,166,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Hexagonal. Point Group: 3 2/m. Space Group: R3m' (overbars are lost in the PDF text; point group -3 2/m fixes R-3m)",
+22.0,"Weiner & Dove (2003), Table 1",Sulfides,Pyrite,Pyrite,classified,,Pa-3,205,see biominerals_curated.csv: Mineral reference data (AMCSD),Pyrite
+23.0,"Weiner & Dove (2003), Table 1",Sulfides,Hydrotroilite,Hydrotroilite,excluded,listed only as FeS.nH2O; no structure determination was found for this work,,,,
+24.0,"Weiner & Dove (2003), Table 1",Sulfides,Sphalerite,Sphalerite,classified,,F-43m,216,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Cubic. Point Group: 43m. Space Group: F43m' (overbar lost in the PDF text; point group -43m)",
+25.0,"Weiner & Dove (2003), Table 1",Sulfides,Wurtzite,Wurtzite,classified,,P63mc,186,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Hexagonal. Point Group: 6mm. Space Group: P63mc (synthetic, 2H)'",
+26.0,"Weiner & Dove (2003), Table 1",Sulfides,Galena,Galena,classified,,Fm-3m,225,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Cubic. Point Group: 4/m 3 2/m. Space Group: Fm3m' (overbar lost in the PDF text)",
+27.0,"Weiner & Dove (2003), Table 1",Sulfides,Greigite,Greigite,classified,,Fd-3m,227,see biominerals_curated.csv: Mineral reference data (AMCSD),Greigite
+28.0,"Weiner & Dove (2003), Table 1",Sulfides,Mackinawite,Mackinawite,classified,,P4/nmm,129,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Tetragonal. Point Group: 4/m 2/m 2/m. Space Group: P4/nmm'",
+29.0,"Weiner & Dove (2003), Table 1",Sulfides,Amorphous pyrrhotite,Amorphous pyrrhotite,amorphous,no space group,,,,
+30.0,"Weiner & Dove (2003), Table 1",Sulfides,Acanthite,Acanthite,classified,,P21/n,14,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Monoclinic, pseudo-orthorhombic. Point Group: 2/m. Space Group: P21/n'",
+31.0,"Weiner & Dove (2003), Table 1",Arsenates,Orpiment,Orpiment,classified,,P21/n,14,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Monoclinic. Point Group: 2/m. Space Group: P21/n'",
+32.0,"Weiner & Dove (2003), Table 1",Hydrated silica,Amorphous silica,Amorphous silica (opal-A),amorphous,no space group,,,,Biogenic silica (opal-A)
+33.0,"Weiner & Dove (2003), Table 1",Chlorides,Atacamite,Atacamite,classified,,Pnam (=Pnma),62,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Orthorhombic. Point Group: 2/m 2/m 2/m. Space Group: Pnam'",
+34.0,"Weiner & Dove (2003), Table 1",Fluorides,Fluorite,Fluorite,classified,,Fm-3m,225,see biominerals_curated.csv: Mineral reference data (AMCSD),Fluorite
+35.0,"Weiner & Dove (2003), Table 1",Fluorides,Hieratite,Hieratite,classified,,Fm-3m,225,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Cubic. Point Group: 4/m 3 2/m. Space Group: Fm3m (synthetic)' (overbar lost in the PDF text)",
+36.0,"Weiner & Dove (2003), Table 1",Metals,Sulfur,Sulfur,classified,,Fddd,70,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026 (sulphur.pdf): 'Orthorhombic. Point Group: 2/m 2/m 2/m. Space Group: Fddd'",
+37.0,"Weiner & Dove (2003), Table 1",Oxides,Magnetite,Magnetite,classified,,Fd-3m,227,see biominerals_curated.csv: Mineral reference data (AMCSD),Magnetite
+38.0,"Weiner & Dove (2003), Table 1",Oxides,Amorphous ilmenite,Amorphous ilmenite,amorphous,no space group,,,,
+39.0,"Weiner & Dove (2003), Table 1",Oxides,Amorphous iron oxide,Amorphous iron oxide,amorphous,no space group,,,,
+40.0,"Weiner & Dove (2003), Table 1",Oxides,Amorphous manganese oxide,Amorphous manganese oxide,amorphous,no space group,,,,
+41.0,"Weiner & Dove (2003), Table 1",Hydroxides and hydrous oxides,Goethite,Goethite,classified,,Pnma,62,see biominerals_curated.csv: Mineral reference data (AMCSD),Goethite
+42.0,"Weiner & Dove (2003), Table 1",Hydroxides and hydrous oxides,Lepidocrocite,Lepidocrocite,classified,,Cmcm,63,see biominerals_curated.csv: Mineral reference data (AMCSD),Lepidocrocite
+43.0,"Weiner & Dove (2003), Table 1",Hydroxides and hydrous oxides,Ferrihydrite,Ferrihydrite,classified,space group is that of one structural model,P63mc (model),186,see biominerals_curated.csv: Michel et al. (2007),Ferrihydrite
+44.0,"Weiner & Dove (2003), Table 1",Hydroxides and hydrous oxides,Todorokite,Todorokite,classified,,P2/m,10,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Monoclinic. Point Group: 2/m. Space Group: P2/m (ICDD 38-475)'",
+45.0,"Weiner & Dove (2003), Table 1",Hydroxides and hydrous oxides,Birnessite,Birnessite,classified,poorly crystalline; both published subcell models are centrosymmetric,P-1,2,"Lanson et al. (2002), Am. Mineral. 87, 1662-1671: triclinic one-layer cell, P-1 (synthetic Na-birnessite). Post & Veblen (1990), Am. Mineral. 75, 477-489: C2/m subcell",
+46.0,"Weiner & Dove (2003), Table 1",Organic crystals,Earlandite,Earlandite,not_verified,"structure reported by Herdtweck et al. (2011), but the space group was not read in a primary source for this work (Handbook of Mineralogy: 'n.d.'); used only in a sensitivity scenario",,,,
+47.0,"Weiner & Dove (2003), Table 1",Organic crystals,Whewellite,Whewellite,classified,,P21/c,14,see biominerals_curated.csv: Mineral reference data (AMCSD),Whewellite
+48.0,"Weiner & Dove (2003), Table 1",Organic crystals,Weddelite,Weddellite,classified,,I4/m,87,see biominerals_curated.csv: Mineral reference data (AMCSD),Weddellite
+49.0,"Weiner & Dove (2003), Table 1",Organic crystals,Glushinskite,Glushinskite,classified,,C2/c,15,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026: 'Monoclinic. Point Group: 2/m. Space Group: C2/c (synthetic beta form)'",
+50.0,"Weiner & Dove (2003), Table 1",Organic crystals,Manganese oxalate (unnamed),Lindbergite (Mn oxalate dihydrate),classified,the unnamed dihydrate of the list was later described as the mineral lindbergite,C2/c,15,"Atencio et al. (2004), Am. Mineral. 89, 1087-1091 (abstract): monoclinic, C2/c, a = 11.995, b = 5.632, c = 9.967 A, beta = 128.34 deg",
+51.0,"Weiner & Dove (2003), Table 1",Organic crystals,Sodium urate,Sodium urate,excluded,"organic compound, not a mineral species; the list does not specify the crystalline phase (hydrate)",,,,
+52.0,"Weiner & Dove (2003), Table 1",Organic crystals,Uric acid,Uricite (anhydrous uric acid),classified,,P21/a,14,"Anthony et al., Handbook of Mineralogy (Mineralogical Society of America), page read 13 Dec 2026 (uricite): 'Monoclinic. Point Group: 2/m. Space Group: P21/a (synthetic)'",
+53.0,"Weiner & Dove (2003), Table 1",Organic crystals,Ca tartrate,Calcium tartrate,excluded,"organic compound, not a mineral species; the list does not specify the crystalline phase. Tartrate is chiral: used in a sensitivity scenario",,,,
+54.0,"Weiner & Dove (2003), Table 1",Organic crystals,Ca malate,Calcium malate,excluded,"organic compound, not a mineral species; the list does not specify the crystalline phase. Malate is chiral: used in a sensitivity scenario",,,,
+55.0,"Weiner & Dove (2003), Table 1",Organic crystals,Paraffin hydrocarbon,Paraffin hydrocarbon,excluded,not a single defined crystalline phase,,,,
+56.0,"Weiner & Dove (2003), Table 1",Organic crystals,Guanine,Guanine,excluded,"organic compound, not a mineral species; the list does not specify the polymorph",,,,
+,added after the list was published,,,Bassanite,classified,added: identified as the statolith mineral of medusae (Tiemann et al. 2002; Sotje et al. 2017),I2,5,see biominerals_curated.csv: Ballirano et al. (2001),Bassanite
+,added after the list was published,,,Calcium carbonate hemihydrate,classified,added: reported on coral and nacre growth surfaces (Schmidt et al. 2024),P21/c,14,see biominerals_curated.csv: Zou et al. (2019); Aufort & Demichelis (2020),Calcium carbonate hemihydrate

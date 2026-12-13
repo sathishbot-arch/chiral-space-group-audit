@@ -8,7 +8,7 @@ Repository: https://github.com/sathishbot-arch/chiral-space-group-audit
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25156384.svg)](https://doi.org/10.5281/zenodo.25156384)
 
-Archived copy of version 1.0.0 (the files behind the manuscript): https://doi.org/10.5281/zenodo.25156385  
+Version 1.0.0 (first release; 23 curated biomineral phases): https://doi.org/10.5281/zenodo.25156385  
 All versions (always the latest): https://doi.org/10.5281/zenodo.25156384  
 Paper DOI: to be added after publication
 
@@ -17,16 +17,16 @@ Paper DOI: to be added after publication
 Proteins and biominerals both crystallize in the presence of chiral biological molecules. Does that chirality show up in the space group of the crystal?
 
 - **Proteins (positive control).** 206,387 of 206,456 protein-containing X-ray entries in the Protein Data Bank with a valid space-group symbol (99.97%; 30 November 2026) are in the 65 Sohncke space groups. Of the 69 that are not, 50 are described by their depositors as racemic or heterochiral crystals and 17 are short peptides; two carry no explanation in their metadata.
-- **Biominerals.** Of 23 curated crystalline biominerals, 17 are centrosymmetric, 4 are polar but achiral and 2 are in Sohncke groups (8.7%; Wilson 95% CI 2.4–26.8%): monohydrocalcite (P3₁) and bassanite (I2), both hydrated, metastable phases. The share is compatible with the roughly 10% reported for all minerals.
-- **Symmetry-allowed properties.** Piezoelectricity is allowed in 99.2% of protein entries and second-harmonic generation under Kleinman symmetry in 85.6%, but in only 6 of 23 biominerals (26.1%).
+- **Biominerals.** Every entry of the published list of biogenic minerals (Weiner & Dove, 2003, Table 1) was classified by explicit rules. Of the 40 crystalline phases with a space group, 32 are centrosymmetric, 6 are non-centrosymmetric but achiral and 2 are in Sohncke groups (5.0%; Wilson 95% CI 1.4–16.5%): monohydrocalcite (P3₁) and bassanite (I2), both hydrated, metastable phases. In the curated core set of 23 phases the Sohncke share is 2 of 23 (8.7%; 2.4–26.8%).
+- **Symmetry-allowed properties.** Piezoelectricity is allowed in 99.2% of protein entries and second-harmonic generation under Kleinman symmetry in 85.6%, but in only 8 of 40 biominerals (20.0%).
 - **Biogenic vs geological entries.** All 14 biogenic entries found in the Crystallography Open Database have the space group of their geological counterparts; enamel apatite has a longer *a* axis than synthetic apatite from the same study.
 
 ## Folder layout
 
 | Folder / file | Content |
 |---|---|
-| `01_input/` | Input tables: PDB counts per class and per space group, the non-Sohncke PDB entries, the curated biomineral table with sources, COD counts by origin, the 16 apatite cells, the reference check |
-| `02_scripts/chiral_validation.py` | All statistics, 43 consistency checks and Figures 1–4 |
+| `01_input/` | Input tables: PDB counts per class and per space group, the non-Sohncke PDB entries, the published list of biogenic minerals with a decision, space group and source for each entry, the curated table of the core set, COD counts by origin, the 16 apatite cells, the reference check |
+| `02_scripts/chiral_validation.py` | All statistics, 53 consistency checks and Figures 1–4 |
 | `02_scripts/build_workbook.py` | Builds `Supplementary_Workbook_S1_Chiral_Templating.xlsx` |
 | `02_scripts/fetch_original_data.py` | Downloads the per-space-group PDB counts (RCSB Search API) and the 16 COD cells |
 | `02_scripts/classify_non_sohncke_pdb.py` | Downloads the PDB protein entries outside the Sohncke groups with their metadata |
@@ -50,7 +50,7 @@ python chiral_validation.py        # tables, checks and figures -> ../03_output
 python build_workbook.py --public  # Excel workbook -> repository root
 ```
 
-`chiral_validation.py` needs no internet access: it reads only `01_input/`. It ends by printing a summary; `"checks_failed": []` means that all 43 consistency checks passed. The run takes a few seconds.
+`chiral_validation.py` needs no internet access: it reads only `01_input/`. It ends by printing a summary; `"checks_failed": []` means that all 53 consistency checks passed. The run takes a few seconds.
 
 The download scripts are optional. The PDB grows every week, so a fresh download will not give the counts of 30 November 2026 that the paper reports; the snapshot used in the paper is `01_input/pdb_per_group_counts.csv`.
 
@@ -65,11 +65,11 @@ The download scripts are optional. The PDB grows every week, so a fresh download
 
 - Protein Data Bank counts: RCSB PDB Search API, queried 30 November 2026 (Berman *et al.*, 2000; Rose *et al.*, 2021). PDB archive data are in the public domain (CC0 1.0).
 - Cell parameters and entry counts for minerals: Crystallography Open Database (Gražulis *et al.*, 2012), public domain; enamel and synthetic apatite cells are COD 9002213–9002228 (Wilson *et al.*, 1999).
-- Space groups of biominerals: mineral reference data and the primary reports listed per row in `01_input/biominerals_curated.csv`.
+- Space groups of biominerals: mineral reference data and the sources listed per row in `01_input/biominerals_systematic.csv` and `01_input/biominerals_curated.csv`.
 
 ## Known limits
 
-- The biomineral list is a selection of 27 phases from more than 60 biogenic minerals on record; 23 have an agreed space group.
+- The biomineral list follows one published list of 56 entries, which is not complete; 40 phases have a space group, and for 17 of them the space group comes from reference data for geological or synthetic material. The 10% background for all minerals is a literature value.
 - The space groups of bassanite, monohydrocalcite and calcium carbonate hemihydrate each have a competing description; none changes the class of a phase (see the sensitivity table).
 - Only 14 database entries could be labelled biogenic, from two studies.
 - The 10% background for all minerals is a literature value (Avnir, 2024).

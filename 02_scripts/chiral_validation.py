@@ -2,13 +2,23 @@
 """
 chiral_validation.py - statistics, symmetry-property audit and Figures 1-4 for
 "Chiral molecules, achiral space groups: a symmetry audit of protein crystals
-and biominerals" (Kamaraj). Revision R2, 12 December 2026.
+and biominerals" (Kamaraj). Revision R3, 13 December 2026.
 
 Reads every number from ../01_input and writes every result to ../03_output.
 Nothing is typed in by hand inside the analysis: if an input changes, rerun.
 
 Usage:  python chiral_validation.py            (from the 02_scripts folder)
 Needs:  python>=3.10, numpy, scipy, statsmodels, pandas, gemmi>=0.7, matplotlib
+
+Changes in R3 (13 Dec 2026)
+  M7     every row of the published list of biogenic minerals (Weiner & Dove,
+         2003, Table 1) gets a decision in 01_input/biominerals_systematic.csv;
+         the 40 phases with a space group are the main biomineral set and the
+         23 curated phases are a subset ("core set") used as a sensitivity case.
+  M9     three entries without a statement in their metadata were followed up
+         (01_input/non_sohncke_pdb_manual_review.csv).
+  stats  Jeffreys posterior for the Sohncke share; selection check (core set
+         against the rest of the list); scenarios E0-E8; power for n = 40.
 
 Changes in R2 (after the review report of 12 Dec 2026)
   M1/M2  bassanite (I2) and calcium carbonate hemihydrate (P21/c) are rows of
@@ -189,7 +199,7 @@ check("Piezo-allowed = Sohncke + 3 non-Sohncke non-centro - 432", int(A["Sohncke
 # 1b. PDB entries outside the Sohncke groups, classified from their deposition
 #     metadata (table downloaded by classify_non_sohncke_pdb.py)
 # ----------------------------------------------------------------------------
-NS_COUNTS = {}
+NS_COUNTS = {}; NS_FINAL = {}
 ns_raw = IN / "non_sohncke_pdb_entries_raw.csv"
 if ns_raw.exists():
     ns = pd.read_csv(ns_raw).fillna("")
@@ -209,7 +219,15 @@ if ns_raw.exists():
         return "No statement: inspect"
     ns["class_from_metadata"] = [ns_class(r) for r in ns.itertuples()]
     ns["basis"] = "deposited title, keywords and entity types; entry not opened"
-    keep = ["pdb_id", "space_group", "space_group_class", "class_from_metadata", "basis", "release_date", "resolution_A",
+    mr = IN / "non_sohncke_pdb_manual_review.csv"   # entries followed up by hand (primary citation, companion entries)
+    if mr.exists():
+        rev = pd.read_csv(mr).fillna("").set_index("pdb_id")
+        hit = ns.pdb_id.isin(rev.index)
+        ns.loc[hit, "final_class"] = ns.loc[hit, "pdb_id"].map(rev.final_class)
+        ns.loc[hit, "checked_by"] = ns.loc[hit, "pdb_id"].map(rev.checked_by)
+        ns.loc[hit, "comment"] = ns.loc[hit, "pdb_id"].map(rev.basis + " Source: " + rev.source + ", doi " + rev.doi)
+    ns["class_final"] = np.where(ns.final_class.astype(str).str.len() > 0, ns.final_class, ns.class_from_metadata)
+    keep = ["pdb_id", "space_group", "space_group_class", "class_from_metadata", "class_final", "basis", "release_date", "resolution_A",
             "longest_protein_chain", "entity_types", "keywords", "title", "entity_descriptions", "final_class", "checked_by", "comment"]
     ns = ns[keep].sort_values(["space_group_class", "class_from_metadata", "space_group", "pdb_id"])
     ns.to_csv(OUT / "non_sohncke_pdb_entries.csv", index=False)
@@ -226,6 +244,12 @@ if ns_raw.exists():
     for lab, k in NS_COUNTS.items():
         if lab != "Sohncke group in a non-standard setting":
             rows_stats.append(dict(analysis="share", label=f"PDB non-Sohncke entries: {lab}", k=int(k), n=n_nonS, estimate=k / n_nonS))
+    NS_FINAL = ns.loc[ns.space_group_class != "Invalid symbol", "class_final"].value_counts().to_dict()
+    for lab, k in NS_FINAL.items():
+        rows_stats.append(dict(analysis="share", label=f"PDB non-Sohncke entries, after follow-up: {lab}", k=int(k), n=n_nonS, estimate=k / n_nonS))
+    check("Non-Sohncke table: no entry is left without an explanation after the follow-up", 0,
+          int(ns.class_final.isin(["No statement: inspect", "Short peptide, no statement"]).sum()),
+          "5X3N and 6JV8 are inferred, not stated: see the comment column")
 
 # ----------------------------------------------------------------------------
 # 2. Biominerals: recount from the table itself
@@ -258,6 +282,58 @@ add_prop("AS FIRST SUBMITTED (n=22): Sohncke", 1, 22, "Original numbers - supers
 add_prop("FIRST REVISION (n=21): Sohncke", 1, 21, "Before bassanite and CCHH were added - superseded")
 
 # ----------------------------------------------------------------------------
+# 2b. Systematic list: every row of the published list of biogenic minerals
+#     (Weiner & Dove, 2003, Table 1) with a decision, plus the two phases
+#     recognised later.  The 23 phases above are the "core set" inside it.
+# ----------------------------------------------------------------------------
+sy = pd.read_csv(IN / "biominerals_systematic.csv")
+sy["core_phase"] = sy.core_phase.fillna("")
+sc = sy[sy.decision == "classified"].copy()
+sprops = pd.DataFrame([sg_props(n) for n in sc.sg_number])
+sc = pd.concat([sc.reset_index(drop=True), sprops.drop(columns=["sg_number"])], axis=1)
+sc["in_core_set"] = sc.core_phase.ne("")
+sc.to_csv(OUT / "biominerals_systematic_with_properties.csv", index=False)
+in_list = sy.list_row.notna()
+DEC = sy[in_list].decision.value_counts().to_dict()
+check("Published list (Weiner & Dove 2003, Table 1) has 56 rows", 56, int(in_list.sum()))
+check("Published list: decisions add up to 56 rows", 56, int(sum(DEC.values())), str(DEC))
+check("Published list: 38 rows classified", 38, int(DEC.get("classified", 0)))
+core_sg = cr.set_index("phase").sg_number.astype(int)
+check("Systematic and curated tables give the same space group for every core phase", True,
+      all(int(core_sg[r.core_phase]) == int(r.sg_number) for r in sc[sc.in_core_set].itertuples()))
+n_ex = len(sc)
+e_s = int((sc.cls == "Sohncke").sum()); e_c = int((sc.cls == "Centrosymmetric").sum()); e_n = int((sc.cls == "Noncentro_nonSohncke").sum())
+check("Full list: phases with a space group = 40 (38 from the list + bassanite + CCHH)", 40, n_ex)
+check("Full list: the 23 core phases are all included", 23, int(sc.in_core_set.sum()))
+check("Full list: Sohncke phases are monohydrocalcite and bassanite", "Bassanite; Monohydrocalcite", "; ".join(sorted(sc.loc[sc.cls == "Sohncke", "phase"])))
+check("Full list: classes sum to 40", n_ex, e_s + e_c + e_n)
+add_prop("Full list (n=40): Sohncke", e_s, n_ex, "; ".join(sc.loc[sc.cls == "Sohncke", "phase"]))
+add_prop("Full list (n=40): centrosymmetric", e_c, n_ex)
+add_prop("Full list (n=40): non-centro non-Sohncke", e_n, n_ex, "; ".join(sc.loc[sc.cls == "Noncentro_nonSohncke", "phase"]))
+add_prop("Full list (n=40): lacking inversion centre", e_s + e_n, n_ex)
+EX_PROP = {}
+for col in ["optical_activity_allowed", "piezoelectric_allowed", "shg_allowed", "shg_kleinman_allowed", "polar_pyroelectric", "enantiomorphic"]:
+    EX_PROP[col] = int(sc[col].sum())
+    add_prop(f"Full list (n=40): {col}", EX_PROP[col], n_ex, "; ".join(sc.loc[sc[col], "phase"]))
+pub = sc[sc.list_row.notna()]; rest = sc[~sc.in_core_set]
+add_prop(f"Published list only (n={len(pub)}): Sohncke", int((pub.cls == "Sohncke").sum()), len(pub))
+add_prop(f"Phases outside the core set (n={len(rest)}): Sohncke", int((rest.cls == "Sohncke").sum()), len(rest))
+add_prop(f"Phases outside the core set (n={len(rest)}): lacking inversion centre", int((rest.cls != "Centrosymmetric").sum()), len(rest),
+         "; ".join(rest.loc[rest.cls != "Centrosymmetric", "phase"]))
+grp = sc.assign(heading=sc.heading_in_list.fillna("").replace("", "added after 2003"))
+by_grp = pd.crosstab(grp.heading, grp.cls).reindex(columns=["Sohncke", "Noncentro_nonSohncke", "Centrosymmetric"], fill_value=0)
+by_grp["phases"] = by_grp.sum(axis=1)
+by_grp.to_csv(OUT / "biominerals_systematic_by_group.csv")
+# Bayesian summary of the Sohncke share (Jeffreys prior, Beta(0.5, 0.5)); background rates treated as fixed values
+bay = []
+for lab, k, n in [("Full list", e_s, n_ex), ("Core set", k_s, n_bm), ("Published list only", int((pub.cls == "Sohncke").sum()), len(pub))]:
+    post = stats.beta(k + 0.5, n - k + 0.5)
+    bay.append(dict(set=lab, sohncke=k, n=n, posterior_median=post.median(), cred_lo_95=post.ppf(0.025), cred_hi_95=post.ppf(0.975),
+                    upper_bound_95_one_sided=post.ppf(0.95), prob_share_above_5pct=post.sf(0.05), prob_share_above_10pct=post.sf(0.10),
+                    prob_share_above_20pct=post.sf(0.20), prior="Jeffreys Beta(0.5, 0.5)"))
+pd.DataFrame(bay).to_csv(OUT / "bayes_sohncke_share.csv", index=False)
+
+# ----------------------------------------------------------------------------
 # 3. Hypothesis tests.  family = 'exploratory' (Holm-adjusted together) or
 #    'descriptive' (reported to size a contrast; not part of the Holm family)
 # ----------------------------------------------------------------------------
@@ -271,10 +347,27 @@ tests.append(dict(test="Fisher exact: Sohncke share, proteins (30% clusters) vs 
                   note="Expected from first principles; shown to size the contrast only"))
 # 3b biominerals vs ~10% of all mineral species (Avnir 2024)
 b = stats.binomtest(k_s, n_bm, BACKGROUND, alternative="two-sided")
-tests.append(dict(test="Exact binomial: biomineral Sohncke share vs 10% background", family="exploratory",
+tests.append(dict(test="Exact binomial: Sohncke share of the core set (23 phases) vs 10% background", family="descriptive",
                   table=f"{k_s}/{n_bm} vs p0={BACKGROUND:.2f}", p_value=b.pvalue,
                   effect=f"Cohen h = {cohen_h(k_s/n_bm, BACKGROUND):.2f}",
+                  note="Subset of the full list; main test of revision R2, kept as a sensitivity case"))
+b = stats.binomtest(e_s, n_ex, BACKGROUND, alternative="two-sided")
+tests.append(dict(test="Exact binomial: Sohncke share of the full list (40 phases) vs 10% background", family="exploratory",
+                  table=f"{e_s}/{n_ex} vs p0={BACKGROUND:.2f}", p_value=b.pvalue,
+                  effect=f"Cohen h = {cohen_h(e_s/n_ex, BACKGROUND):.2f}",
                   note="Background: about 600 Sohncke species, roughly 10% of minerals (Avnir, 2024)"))
+t = [[int(D["Sohncke"]), nd - int(D["Sohncke"])], [e_s, n_ex - e_s]]
+_, p = stats.fisher_exact(t)
+tests.append(dict(test="Fisher exact: Sohncke share, proteins (30% clusters) vs full biomineral list", family="descriptive",
+                  table=str(t), p_value=p, effect=f"Cohen h = {cohen_h(D['Sohncke']/nd, e_s/n_ex):.2f}",
+                  note="Expected from first principles; shown to size the contrast only"))
+core_, rest_ = sc[sc.in_core_set], sc[~sc.in_core_set]
+for lab, f in [("Sohncke phases", lambda d: int((d.cls == "Sohncke").sum())), ("phases lacking an inversion centre", lambda d: int((d.cls != "Centrosymmetric").sum()))]:
+    t = [[f(core_), len(core_) - f(core_)], [f(rest_), len(rest_) - f(rest_)]]
+    odds, p = stats.fisher_exact(t)
+    tests.append(dict(test=f"Fisher exact: {lab}, core set vs the other phases of the full list", family="descriptive",
+                      table=str(t), p_value=p, effect=f"Cohen h = {cohen_h(t[0][0]/len(core_), t[1][0]/len(rest_)):.2f}",
+                      note="Selection check: do the well-studied phases differ from the rest of the list?"))
 # 3c COD biogenic vs geogenic / synthetic: non-centrosymmetric entries - descriptive (pseudo-replication)
 cod = pd.read_csv(IN / "cod_origin_counts.csv").set_index("origin")
 def nc(o): return int(cod.loc[o, "sohncke"] + cod.loc[o, "noncentro_nonsohncke"])
@@ -355,6 +448,18 @@ scenario("S4 bassanite and CCHH left out (list of the first revision)", k_s - 1,
 scenario("S5 CCHH as Pbcn (Aufort & Demichelis 2020)", k_s, k_n, k_c, pol, "Still centrosymmetric; counts unchanged")
 scenario("S6 gypsum excluded (biological occurrence uncertain)", k_s, k_n, k_c - 1, pol, "Desmid crystals are mostly baryte (Brook et al. 1980)")
 scenario("S7 upper end: S1 + S2", k_s + 1, k_n - 1, k_c, pol - 1, "Highest Sohncke share among the scenarios")
+epol = EX_PROP["polar_pyroelectric"]
+scenario("E0 Full list (40 phases)", e_s, e_n, e_c, epol, "38 phases of the published list + bassanite + CCHH")
+scenario("E1 + vaterite as P6522 (Chakoumakos et al. 2016)", e_s + 1, e_n, e_c, epol, "Point group 622 is not polar")
+scenario("E2 ferrihydrite excluded (model-dependent)", e_s, e_n - 1, e_c, epol - 1, "Single-phase P63mc model of Michel et al. (2007) is disputed")
+scenario("E3 + earlandite counted as centrosymmetric", e_s, e_n, e_c + 1, epol, "Space group not read in a primary source; secondary sources give P-1")
+scenario("E4 + calcium tartrate and calcium malate counted as Sohncke", e_s + 2, e_n, e_c, epol, "Chiral anions: an enantiopure salt must be Sohncke. Phases not specified in the list; polar count not assessed")
+scenario("E5 published list only (bassanite and CCHH left out)", e_s - 1, e_n, e_c - 1, epol - 1, "38 phases")
+scenario("E6 organic crystals left out", e_s, e_n, e_c - int((sc.heading_in_list == "Organic crystals").sum()), epol, "Whewellite, weddellite, glushinskite, lindbergite and uricite are all centrosymmetric")
+scenario("E7 upper end: E1 + E4", e_s + 3, e_n, e_c, epol, "Highest Sohncke share among the full-list scenarios")
+scenario("E8 lower end: E5 + E3", e_s - 1, e_n, e_c, epol - 1, "Lowest Sohncke share among the full-list scenarios")
+check("Organic crystals classified in the full list = 5, all centrosymmetric", True,
+      bool((sc.heading_in_list == "Organic crystals").sum() == 5 and (sc.loc[sc.heading_in_list == "Organic crystals", "cls"] == "Centrosymmetric").all()))
 pd.DataFrame(scen).to_csv(OUT / "sensitivity_scenarios.csv", index=False)
 
 # ----------------------------------------------------------------------------
@@ -383,6 +488,11 @@ pw.append(dict(question=f"p value for 0 Sohncke phases of {n_bm} vs 10% backgrou
 for p1 in [0.25, 0.30, 0.35, 0.40]:
     pw.append(dict(question=f"Power with n={n_bm} phases vs 10% background if true share = {p1:.2f}",
                    power=exact_power(n_bm, 0.10, p1)))
+pw.append(dict(question=f"p value for 0 Sohncke phases of {n_ex} vs 10% background (exact binomial)", p_value=stats.binomtest(0, n_ex, 0.10).pvalue))
+for p1 in [0.20, 0.25, 0.30, 0.35]:
+    pw.append(dict(question=f"Power with n={n_ex} phases vs 10% background if true share = {p1:.2f}", power=exact_power(n_ex, 0.10, p1)))
+for p1 in [0.01, 0.02]:
+    pw.append(dict(question=f"Power with n={n_ex} phases vs 10% background if true share = {p1:.2f}", power=exact_power(n_ex, 0.10, p1)))
 pd.DataFrame(pw).to_csv(OUT / "power_analysis.csv", index=False)
 
 # ----------------------------------------------------------------------------
@@ -394,19 +504,21 @@ pd.DataFrame(rows_checks).to_csv(OUT / "consistency_checks.csv", index=False)
 S = stats_df.set_index("label")
 
 # Table 4 of the manuscript, written once so that text, workbook and figure agree
-T4 = [("Sohncke space group (chiral crystal structure)", "1, 2, 3, 4, 6, 222, 32, 422, 622, 23, 432", int(A["Sohncke"]), k_s, "cls"),
-      ("Optical activity", "11 chiral classes + m, mm2, -4, -42m", EXACT["optical_activity_allowed"], BM_PROP["optical_activity_allowed"], "optical_activity_allowed"),
-      ("Piezoelectricity", "all non-centrosymmetric classes except 432", EXACT["piezoelectric_allowed"], BM_PROP["piezoelectric_allowed"], "piezoelectric_allowed"),
-      ("SHG, general symmetry", "same classes as piezoelectricity", EXACT["shg_allowed"], BM_PROP["shg_allowed"], "shg_allowed"),
-      ("SHG, Kleinman symmetry", "as above, also excluding 422 and 622", EXACT["shg_kleinman_allowed"], BM_PROP["shg_kleinman_allowed"], "shg_kleinman_allowed"),
-      ("Pyroelectricity (polar)", "1, 2, m, mm2, 3, 3m, 4, 4mm, 6, 6mm", EXACT["polar_pyroelectric"], BM_PROP["polar_pyroelectric"], "polar_pyroelectric")]
+T4 = [("Sohncke space group (chiral crystal structure)", "1, 2, 3, 4, 6, 222, 32, 422, 622, 23, 432", int(A["Sohncke"]), e_s, "cls"),
+      ("Optical activity", "11 chiral classes + m, mm2, -4, -42m", EXACT["optical_activity_allowed"], EX_PROP["optical_activity_allowed"], "optical_activity_allowed"),
+      ("Piezoelectricity", "all non-centrosymmetric classes except 432", EXACT["piezoelectric_allowed"], EX_PROP["piezoelectric_allowed"], "piezoelectric_allowed"),
+      ("SHG, general symmetry", "same classes as piezoelectricity", EXACT["shg_allowed"], EX_PROP["shg_allowed"], "shg_allowed"),
+      ("SHG, Kleinman symmetry", "as above, also excluding 422 and 622", EXACT["shg_kleinman_allowed"], EX_PROP["shg_kleinman_allowed"], "shg_kleinman_allowed"),
+      ("Pyroelectricity (polar)", "1, 2, m, mm2, 3, 3m, 4, 4mm, 6, 6mm", EXACT["polar_pyroelectric"], EX_PROP["polar_pyroelectric"], "polar_pyroelectric")]
 t4 = []
 for name, pgs, kp, kb, col in T4:
-    wl, wh = wilson(kb, n_bm)
-    phases = "; ".join(cr.loc[(cr.cls == "Sohncke") if col == "cls" else cr[col], "phase"])
+    wl, wh = wilson(kb, n_ex)
+    phases = "; ".join(sc.loc[(sc.cls == "Sohncke") if col == "cls" else sc[col], "phase"])
+    k_core = int(((cr.cls == "Sohncke") if col == "cls" else cr[col]).sum())
     t4.append(dict(property=name, allowed_point_groups=pgs, pdb_entries=kp, pdb_n=parsed, pdb_share=kp / parsed,
-                   biomineral_phases=kb, biomineral_n=n_bm, biomineral_share=kb / n_bm,
-                   biomineral_wilson_lo=wl, biomineral_wilson_hi=wh, which_phases=phases))
+                   biomineral_phases=kb, biomineral_n=n_ex, biomineral_share=kb / n_ex,
+                   biomineral_wilson_lo=wl, biomineral_wilson_hi=wh, which_phases=phases,
+                   core_set_phases=k_core, core_set_n=n_bm))
 t4 = pd.DataFrame(t4)
 t4.to_csv(OUT / "table4_property_map.csv", index=False)
 
@@ -434,19 +546,21 @@ def finish(fig, name):
 
 # Methods: Fig1_symmetry_classes_600dpi.png
 # 1. Each row is one data set; entries (PDB, COD) or phases (biominerals) are sorted into three classes with gemmi.
+#    The full biomineral list is the published list classified by fixed rules; the core set is the curated subset inside it.
 # 2. Bar segments are the class shares in percent; the two PDB entries with an unparsable symbol are left out.
 # 3. The numbers on the right repeat the three shares in the order Sohncke / non-centrosymmetric non-Sohncke / centrosymmetric.
 # 4. Black whiskers are Wilson 95% intervals of the Sohncke share, drawn only for rows with fewer than 100 items.
 def figure1():
     bars = [("PDB proteins, all entries", parsed, A["Sohncke"], A["Noncentro_nonSohncke"], A["Centrosymmetric"]),
             ("PDB proteins, 30% clusters", nd, D["Sohncke"], D["Noncentro_nonSohncke"], D["Centrosymmetric"]),
-            ("Biominerals (phases)", n_bm, k_s, k_n, k_c)]
+            ("Biominerals, full list", n_ex, e_s, e_n, e_c),
+            ("Biominerals, core set", n_bm, k_s, k_n, k_c)]
     for o, lab in [("Biogenic", "COD, biogenic"), ("Geogenic_or_unspecified", "COD, geogenic or unspecified"),
                    ("Synthetic", "COD, synthetic")]:
         r = cod.loc[o]
         bars.append((lab, int(r.entries), r.sohncke, r.noncentro_nonsohncke, r.centrosymmetric))
-    fig = plt.figure(figsize=(PAGE_W, 3.4))
-    ax = fig.add_axes([0.25, 0.30, 0.44, 0.62])
+    fig = plt.figure(figsize=(PAGE_W, 3.9))
+    ax = fig.add_axes([0.25, 0.27, 0.44, 0.66])
     for i, (lab, tot, s, n_, c) in enumerate(bars[::-1]):
         left = 0
         for v, key in [(s, "Sohncke"), (n_, "Noncentro_nonSohncke"), (c, "Centrosymmetric")]:
@@ -537,7 +651,7 @@ def figure3():
 # Methods: Fig4_symmetry_allowed_properties_600dpi.png
 # 1. For each space group the point group decides whether a property may be non-zero (rules in Section 2.5 of the paper).
 # 2. Green bars: share of parsed PDB protein X-ray entries whose space group allows the property (per-space-group counts).
-# 3. Orange bars: share of the curated crystalline biomineral phases that allow it; whiskers are Wilson 95% intervals.
+# 3. Orange bars: share of the crystalline phases of the full biomineral list that allow it; whiskers are Wilson 95% intervals.
 # 4. SHG is shown under Kleinman symmetry, which also removes point groups 422 and 622; piezoelectricity is not affected.
 # 5. Rows follow the order of Table 4 (the general-symmetry SHG row of Table 4 equals the piezoelectricity row and is not repeated).
 def figure4():
@@ -548,7 +662,7 @@ def figure4():
     y = np.arange(len(d))[::-1]
     ax.barh(y + 0.2, 100 * d.pdb_share, height=0.38, color=PROT, label=f"Protein crystals (PDB entries, n = {parsed:,})")
     ax.barh(y - 0.2, 100 * d.biomineral_share, height=0.38, color=BIOM, hatch="////", edgecolor="white", linewidth=0,
-            label=f"Biominerals (phases, n = {n_bm})")
+            label=f"Biominerals (phases, n = {n_ex})")
     ax.errorbar(100 * d.biomineral_share, y - 0.2,
                 xerr=[100 * (d.biomineral_share - d.biomineral_wilson_lo), 100 * (d.biomineral_wilson_hi - d.biomineral_share)],
                 fmt="none", color="black", capsize=2.5, lw=1.0, label="Wilson 95% CI (biominerals)")
@@ -570,7 +684,10 @@ for name, fn in [("Fig1_symmetry_classes_600dpi.png", figure1), ("Fig2_enamel_vs
 # ----------------------------------------------------------------------------
 # 8. Run summary and software versions
 # ----------------------------------------------------------------------------
-summary = dict(revision="R2", n_biominerals=n_bm, sohncke=k_s, noncentro_nonsohncke=k_n, centro=k_c,
+summary = dict(revision="R3", full_list=dict(n=n_ex, sohncke=e_s, noncentro_nonsohncke=e_n, centro=e_c, property_counts=EX_PROP,
+                                             list_decisions=DEC),
+               pdb_non_sohncke_entries_after_follow_up=NS_FINAL,
+               n_biominerals=n_bm, sohncke=k_s, noncentro_nonsohncke=k_n, centro=k_c,
                sohncke_phases=list(cr.loc[cr.cls == "Sohncke", "phase"]),
                biomineral_property_counts=BM_PROP,
                pdb_total=total, pdb_parsed=parsed, pdb_property_counts=EXACT,

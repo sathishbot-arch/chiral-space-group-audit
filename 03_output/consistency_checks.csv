@@ -32,13 +32,23 @@ Non-Sohncke table: non-centro non-Sohncke entries = 3,3,3,PASS,
 Non-Sohncke table: entries with the unparsed symbol = 2,2,2,PASS,
 Non-Sohncke table: per-symbol counts equal the per-space-group file,True,True,PASS,
 Non-Sohncke table: all entries released by the snapshot date (30 Nov 2026),True,True,PASS,
+Non-Sohncke table: no entry is left without an explanation after the follow-up,0,0,PASS,"5X3N and 6JV8 are inferred, not stated: see the comment column"
 Table 2 rows = 27 phases (25 + bassanite + calcium carbonate hemihydrate),27,27,PASS,
 Crystalline phases with agreed space group = 23,23,23,PASS,"27 rows - 3 amorphous - 1 vaterite. History: 22 as first submitted (miscount), 21 after the first revision, 23 with the two phases added in R2"
 Centrosymmetric phases = 17,17,17,PASS,16 after the first revision + calcium carbonate hemihydrate
 "Sohncke phases = 2 (monohydrocalcite, bassanite)",2,2,PASS,
 Sohncke phases are monohydrocalcite and bassanite,Bassanite; Monohydrocalcite,Bassanite; Monohydrocalcite,PASS,
+"Published list (Weiner & Dove 2003, Table 1) has 56 rows",56,56,PASS,
+Published list: decisions add up to 56 rows,56,56,PASS,"{'classified': 38, 'amorphous': 8, 'excluded': 7, 'merged': 1, 'unresolved': 1, 'not_verified': 1}"
+Published list: 38 rows classified,38,38,PASS,
+Systematic and curated tables give the same space group for every core phase,True,True,PASS,
+Full list: phases with a space group = 40 (38 from the list + bassanite + CCHH),40,40,PASS,
+Full list: the 23 core phases are all included,23,23,PASS,
+Full list: Sohncke phases are monohydrocalcite and bassanite,Bassanite; Monohydrocalcite,Bassanite; Monohydrocalcite,PASS,
+Full list: classes sum to 40,40,40,PASS,
 COD Biogenic: classes sum to entries,14,14,PASS,
 COD Geogenic_or_unspecified: classes sum to entries,246,246,PASS,
 COD Synthetic: classes sum to entries,93,93,PASS,
 COD total entries = 353,353,353,PASS,
 Lowest enamel a axis is COD 9002219 (9.4343 A) and lies below the synthetic maximum,True,True,PASS,
+"Organic crystals classified in the full list = 5, all centrosymmetric",True,True,PASS,
