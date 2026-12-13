@@ -1,0 +1,8 @@
+item,count,source
+IMA-approved species listed,6252,"RRUFF project, IMA Mineral List (https://www.rruff.net/ima-mineral-list/, plugin version 1.4.14), 'IMA Approved Minerals Only', read on 13 Dec 2026"
+species without cell-parameter records,212,"RRUFF project, IMA Mineral List (https://www.rruff.net/ima-mineral-list/, plugin version 1.4.14), 'IMA Approved Minerals Only', read on 13 Dec 2026"
+species with records but no space-group symbol,401,"RRUFF project, IMA Mineral List (https://www.rruff.net/ima-mineral-list/, plugin version 1.4.14), 'IMA Approved Minerals Only', read on 13 Dec 2026"
+species with at least one space-group record,5639,"RRUFF project, IMA Mineral List (https://www.rruff.net/ima-mineral-list/, plugin version 1.4.14), 'IMA Approved Minerals Only', read on 13 Dec 2026"
+cell-parameter records of approved species,25164,"RRUFF project, IMA Mineral List (https://www.rruff.net/ima-mineral-list/, plugin version 1.4.14), 'IMA Approved Minerals Only', read on 13 Dec 2026"
+records with a mapped space group,23815,"RRUFF project, IMA Mineral List (https://www.rruff.net/ima-mineral-list/, plugin version 1.4.14), 'IMA Approved Minerals Only', read on 13 Dec 2026"
+records with an unmapped symbol ('?1'),6,"RRUFF project, IMA Mineral List (https://www.rruff.net/ima-mineral-list/, plugin version 1.4.14), 'IMA Approved Minerals Only', read on 13 Dec 2026"

@@ -102,13 +102,15 @@ lines = [
     ("Consistency_Checks - live arithmetic checks on the manuscript's numbers and the script-level checks (PASS/FAIL).", BLACK),
     ("Stats_Live - proportions with live Wilson and Clopper-Pearson 95% CIs and Cohen's h (change k or n and everything updates).", BLACK),
     ("Hypothesis_Tests - Fisher, exact binomial and exact Mann-Whitney tests; Holm adjustment over the three exploratory tests.", BLACK),
-    ("Biominerals_Systematic - every entry of the published list of biogenic minerals (Weiner & Dove 2003, Table 1) with its decision, space group, class and source; the 40 classified phases are the full list.", BLACK),
+    ("Biominerals_Systematic - every entry of the published list of biogenic minerals (Weiner & Dove 2003, Table 1) with its decision, space group, class and source; the 42 classified phases are the full list.", BLACK),
+    ("Mineral_Background, Background_Compared, RRUFF_Crosscheck - class counts for all IMA-approved mineral species (RRUFF IMA Mineral List, 13 Dec 2026), the comparison with biominerals, and the RRUFF records of each biomineral phase.", BLACK),
     ("List_By_Group, Bayes_Sohncke - classes of the full list by mineral group; Jeffreys posterior of the Sohncke share.", BLACK),
-    ("Sensitivity - biomineral counts under alternative treatments of disputed phases (S0-S7: core set; E0-E8: full list) and four background rates.", BLACK),
+    ("Sensitivity - biomineral counts under alternative treatments of disputed phases (S0-S7: core set; E0-E7: full list) and four background rates.", BLACK),
     ("Power - sample sizes and power for the mineral tests.", BLACK),
     ("Biominerals - the 23 curated crystalline phases with space group, point group, sources and symmetry-allowed properties; live counts.", BLACK),
     ("Property_Map - Table 4 of the manuscript (proteins vs biominerals), with SHG under general and under Kleinman symmetry.", BLACK),
     ("PDB_Input, COD_Input, Enamel_Input, Enamel_Raw_COD - the input data.", BLACK),
+    ("Original_Outputs, COD_By_Class - what the files of the first analysis (06_original_scripts, 30 Nov 2026) give: cluster ties, download times, and COD entries by origin and class counted from the labelled table.", BLACK),
     ("PDB_PerGroup, PDB_PointGroups - PDB protein X-ray entries per space group and per point group (RCSB, 30 Nov 2026).", BLACK),
     ("NonSohncke_PDB - the 69 PDB entries outside the Sohncke groups and the 2 with an unparsed symbol, classified from their deposition metadata (Supplementary Table S2).", BLACK),
     ("SpaceGroups_230 - every space group with its class and symmetry-allowed properties (gemmi 0.7.5).", BLACK),
@@ -173,7 +175,7 @@ ws.cell(row=n1 + 8, column=2, value=f"=COUNTA(A{n0}:A{n1})").font = BLACK
 pdb = pd.read_csv(IN / "pdb_counts_reported.csv")
 ws_pdb, rp = df_sheet("PDB_Input", pdb, [14, 26, 16, 12, 50], font=BLUE, title="PDB counts as reported in the manuscript (inputs)")
 cod = pd.read_csv(IN / "cod_origin_counts.csv")
-ws_cod, rc = df_sheet("COD_Input", cod, [26, 10, 10, 10, 22, 16, 45, 14, 70], font=BLUE, title="COD entries by origin (Table 3; inputs)")
+ws_cod, rc = df_sheet("COD_Input", cod, [26, 10, 10, 10, 22, 16, 16, 60, 14, 70], font=BLUE, title="COD entries by origin (Table 3; inputs). no_space_group: entries without a space group in COD")
 en = pd.read_csv(IN / "enamel_cell_summary.csv")
 df_sheet("Enamel_Input", en, [8, 12, 6, 12, 10, 10, 12, 18, 55], font=BLUE,
          title="Enamel vs synthetic apatite cell summary as reported in the first manuscript (superseded by Enamel_Raw_COD)")
@@ -245,9 +247,9 @@ items = [
     ("Biominerals: optical activity allowed", f"={BMROW['Optical activity allowed']}", N, "17.4% (7.0-37.1)", "Biominerals"),
     ("PDB: centrosymmetric", f"={pdb_ref('Centrosymmetric')}", f"={P3}", "0.032% (0.025-0.041)", "PDB_Input"),
     ("PDB: non-centro, non-Sohncke", f"={pdb_ref('Noncentro_nonSohncke')}", f"={P3}", "0.001% (0.0005-0.004)", "PDB_Input"),
-    ("COD biogenic: non-centrosymmetric", f"={cod_ref('Biogenic','sohncke')}+{cod_ref('Biogenic','noncentro_nonsohncke')}", f"={cod_ref('Biogenic','entries')}", "0 of 14 (0-21.5)", "COD_Input"),
-    ("COD geogenic: non-centrosymmetric", f"={cod_ref('Geogenic_or_unspecified','sohncke')}+{cod_ref('Geogenic_or_unspecified','noncentro_nonsohncke')}", f"={cod_ref('Geogenic_or_unspecified','entries')}", "11 of 246", "COD_Input"),
-    ("COD synthetic: non-centrosymmetric", f"={cod_ref('Synthetic','sohncke')}+{cod_ref('Synthetic','noncentro_nonsohncke')}", f"={cod_ref('Synthetic','entries')}", "16 of 93", "COD_Input"),
+    ("COD biogenic: non-centrosymmetric", f"={cod_ref('Biogenic','sohncke')}+{cod_ref('Biogenic','noncentro_nonsohncke')}", f"={cod_ref('Biogenic','entries')}-{cod_ref('Biogenic','no_space_group')}", "0 of 14 (0-21.5)", "COD_Input"),
+    ("COD geogenic: non-centrosymmetric", f"={cod_ref('Geogenic_or_unspecified','sohncke')}+{cod_ref('Geogenic_or_unspecified','noncentro_nonsohncke')}", f"={cod_ref('Geogenic_or_unspecified','entries')}-{cod_ref('Geogenic_or_unspecified','no_space_group')}", "11 of 245 with a space group", "COD_Input"),
+    ("COD synthetic: non-centrosymmetric", f"={cod_ref('Synthetic','sohncke')}+{cod_ref('Synthetic','noncentro_nonsohncke')}", f"={cod_ref('Synthetic','entries')}-{cod_ref('Synthetic','no_space_group')}", "16 of 93", "COD_Input"),
 ]
 for i, (qn, k, n, mv, src) in enumerate(items, 5):
     ws.cell(row=i, column=1, value=qn).font = BLACK
@@ -299,9 +301,9 @@ cs = [("PDB classes sum to total", 206458, f"={P3}+{pdb_ref('Unparsed')}", ""),
       ("Centrosymmetric biominerals (R2: 17)", 17, f"={BMROW['Centrosymmetric']}", "16 in the first revision + calcium carbonate hemihydrate"),
       ("Sohncke biominerals (R2: 2)", 2, f"={BMROW['Sohncke']}", "Monohydrocalcite and bassanite"),
       ("Polar biominerals (R2: 6)", 6, f"={BMROW['Polar (pyroelectric-allowed)']}", "4 polar achiral phases + monohydrocalcite (P31) + bassanite (I2)"),
-      ("COD biogenic classes sum to entries", f"={cod_ref('Biogenic','entries')}", f"={cod_ref('Biogenic','sohncke')}+{cod_ref('Biogenic','noncentro_nonsohncke')}+{cod_ref('Biogenic','centrosymmetric')}", ""),
-      ("COD geogenic classes sum to entries", f"={cod_ref('Geogenic_or_unspecified','entries')}", f"={cod_ref('Geogenic_or_unspecified','sohncke')}+{cod_ref('Geogenic_or_unspecified','noncentro_nonsohncke')}+{cod_ref('Geogenic_or_unspecified','centrosymmetric')}", ""),
-      ("COD synthetic classes sum to entries", f"={cod_ref('Synthetic','entries')}", f"={cod_ref('Synthetic','sohncke')}+{cod_ref('Synthetic','noncentro_nonsohncke')}+{cod_ref('Synthetic','centrosymmetric')}", ""),
+      ("COD biogenic classes sum to entries", f"={cod_ref('Biogenic','entries')}", f"={cod_ref('Biogenic','sohncke')}+{cod_ref('Biogenic','noncentro_nonsohncke')}+{cod_ref('Biogenic','centrosymmetric')}+{cod_ref('Biogenic','no_space_group')}", "classes plus entries without a space group"),
+      ("COD geogenic classes sum to entries", f"={cod_ref('Geogenic_or_unspecified','entries')}", f"={cod_ref('Geogenic_or_unspecified','sohncke')}+{cod_ref('Geogenic_or_unspecified','noncentro_nonsohncke')}+{cod_ref('Geogenic_or_unspecified','centrosymmetric')}+{cod_ref('Geogenic_or_unspecified','no_space_group')}", "classes plus entries without a space group"),
+      ("COD synthetic classes sum to entries", f"={cod_ref('Synthetic','entries')}", f"={cod_ref('Synthetic','sohncke')}+{cod_ref('Synthetic','noncentro_nonsohncke')}+{cod_ref('Synthetic','centrosymmetric')}+{cod_ref('Synthetic','no_space_group')}", "classes plus entries without a space group"),
       ("COD total entries = 353", 353, f"={cod_ref('Biogenic','entries')}+{cod_ref('Geogenic_or_unspecified','entries')}+{cod_ref('Synthetic','entries')}", ""),
       ]
 for i, (lab, e, c, note) in enumerate(cs, 4):
@@ -391,18 +393,32 @@ df_sheet("SpaceGroups_230", sg, [8, 16, 8, 14, 22, 12, 12, 12, 10, 12, 12], titl
 
 # ------------------------------------------------------------------ systematic list (revision R3)
 sysd = pd.read_csv(IN / "biominerals_systematic.csv")
-sysc = pd.read_csv(OUT / "biominerals_systematic_with_properties.csv")[["phase", "cls", "point_group", "polar_pyroelectric", "piezoelectric_allowed", "optical_activity_allowed", "in_core_set"]]
+sysc = pd.read_csv(OUT / "biominerals_systematic_with_properties.csv")[["phase", "cls", "point_group", "polar_pyroelectric", "piezoelectric_allowed", "optical_activity_allowed", "in_core_set", "rruff_modal_sg_number", "rruff_records"]]
 sysd = sysd.merge(sysc, on="phase", how="left").drop(columns=["core_phase"])
 sysd = sysd[["list_row", "list_source", "heading_in_list", "name_as_printed", "phase", "decision", "reason", "sg_symbol", "sg_number", "cls", "point_group",
-             "polar_pyroelectric", "piezoelectric_allowed", "optical_activity_allowed", "in_core_set", "structure_source"]].fillna("")
-ws, r = df_sheet("Biominerals_Systematic", sysd, [7, 26, 24, 34, 30, 12, 60, 14, 8, 22, 9, 9, 9, 9, 9, 90],
+             "polar_pyroelectric", "piezoelectric_allowed", "optical_activity_allowed", "in_core_set", "rruff_modal_sg_number", "rruff_records", "structure_source"]].fillna("")
+ws, r = df_sheet("Biominerals_Systematic", sysd, [7, 26, 24, 34, 30, 12, 60, 14, 8, 22, 9, 9, 9, 9, 9, 10, 34, 90],
                  title="Full biomineral list: every entry of Weiner & Dove (2003), Table 1, plus the two phases recognised later (input 01_input/biominerals_systematic.csv; classes by chiral_validation.py)")
 for row in ws.iter_rows(min_row=3):
     if str(row[5].value) == "classified" and str(row[9].value) == "Sohncke":
         for c in row[:10]: c.fill = WARN
 df_sheet("List_By_Group", pd.read_csv(OUT / "biominerals_systematic_by_group.csv"), [32, 10, 22, 16, 9], title="Full list: space-group classes by group heading of the published list")
-df_sheet("Bayes_Sohncke", pd.read_csv(OUT / "bayes_sohncke_share.csv").round(4), [22, 9, 6, 16, 12, 12, 22, 20, 20, 20, 24],
+bgc = pd.read_csv(IN / "rruff_ima_species_class_counts.csv"); bgc["share_of_species"] = (bgc.species / bgc.species_with_space_group).round(4)
+ws, r = df_sheet("Mineral_Background", bgc[["record_filter", "rule", "cls", "species", "species_with_space_group", "share_of_species", "records_used", "source"]], [18, 26, 32, 10, 14, 12, 12, 90],
+                 title="All IMA-approved mineral species with a space group: classes counted from the RRUFF IMA Mineral List (inputs; see 02_scripts/rruff_ima_aggregate_in_browser.js)")
+cv = pd.read_csv(IN / "rruff_ima_coverage.csv")
+ws.cell(row=r + len(bgc) + 3, column=1, value="Coverage").font = BOLD
+for i, row in enumerate(cv.itertuples(index=False), r + len(bgc) + 4):
+    ws.cell(row=i, column=2, value=row[0]).font = BLACK; ws.cell(row=i, column=4, value=int(row[1])).font = BLACK
+df_sheet("Background_Compared", pd.read_csv(OUT / "background_all_minerals.csv").round(4), [34, 14, 16, 14, 14, 22, 22], title="Biominerals (full list) against all minerals")
+df_sheet("RRUFF_Crosscheck", pd.read_csv(IN / "rruff_biomineral_crosscheck.csv"), [20, 60, 10, 14, 90], title="Cell-parameter records of each biomineral phase in the RRUFF IMA Mineral List, by space-group number")
+df_sheet("Bayes_Sohncke", pd.read_csv(OUT / "bayes_sohncke_share.csv").round(4), [22, 9, 6, 16, 12, 12, 22, 20, 20, 20, 24, 16, 24],
          title="Sohncke share of biominerals: posterior under a Jeffreys Beta(0.5, 0.5) prior")
+
+for nm_, f_, w_, t_ in [("Original_Outputs", "original_outputs_check.csv", [44, 90], "Facts read from the files of the first analysis (06_original_scripts); the PASS/FAIL comparisons are in Consistency_Checks"),
+                        ("COD_By_Class", "cod_origin_by_class_from_labelled_entries.csv", [26, 10, 10, 10, 22, 16, 16], "COD entries by origin and class, counted from cod_biomineral_entries_labelled.csv (theoretical entries removed)")]:
+    if (OUT / f_).exists():
+        df_sheet(nm_, pd.read_csv(OUT / f_), w_, title=t_)
 
 wb.save(DEST)
 print("saved", DEST.name, "with", len(wb.sheetnames), "sheets")

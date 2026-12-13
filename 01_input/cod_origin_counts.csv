@@ -1,4 +1,4 @@
-origin,phases,entries,sohncke,noncentro_nonsohncke,centrosymmetric,source,independent_studies,independent_studies_note
-Biogenic,2,14,0,0,14,Manuscript Table 3 (COD; theoretical entries removed),2,Wilson et al. (1999): 12 enamel entries; Paquette & Reeder (1990): 2 magnesian calcite entries
-Geogenic_or_unspecified,18,246,2,9,235,Manuscript Table 3,,not counted
-Synthetic,11,93,3,13,77,Manuscript Table 3,,not counted
+origin,phases,entries,sohncke,noncentro_nonsohncke,centrosymmetric,no_space_group,source,independent_studies,independent_studies_note
+Biogenic,2,14,0,0,14,0,"06_original_scripts/cod_biomineral_entries_labelled.csv (COD, 30 Nov 2026; theoretical entries removed)",2,Wilson et al. (1999): 12 enamel entries; Paquette & Reeder (1990): 2 magnesian calcite entries
+Geogenic_or_unspecified,18,246,2,9,234,1,"06_original_scripts/cod_biomineral_entries_labelled.csv (COD, 30 Nov 2026; theoretical entries removed)",,"not counted; COD 1010760 (pyrite, 1940) has no space group in COD and had been counted as centrosymmetric in the first analysis"
+Synthetic,11,93,3,13,77,0,"06_original_scripts/cod_biomineral_entries_labelled.csv (COD, 30 Nov 2026; theoretical entries removed)",,not counted

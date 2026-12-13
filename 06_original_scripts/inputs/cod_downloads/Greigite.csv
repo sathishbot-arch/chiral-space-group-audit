@@ -1,0 +1,12 @@
+# Search results of SQL query from the Crystallography Open Database
+# Date and time performed: 2026-12-01T01:07:38+02:00
+# Query:
+# SELECT data.*
+# FROM
+#  data 
+# WHERE
+#  (status is null or status != 'retracted') and
+#  (((text LIKE '%Greigite%') OR (file LIKE '%Greigite%') OR (commonname LIKE '%Greigite%') OR (chemname LIKE '%Greigite%') OR (mineral LIKE '%Greigite%')) AND duplicateof IS NULL AND (status is NULL OR status != 'errors') AND (method is NULL OR method != 'theoretical'))
+# ORDER BY file asc
+file,a,siga,b,sigb,c,sigc,alpha,sigalpha,beta,sigbeta,gamma,siggamma,vol,sigvol,celltemp,sigcelltemp,diffrtemp,sigdiffrtemp,cellpressure,sigcellpressure,diffrpressure,sigdiffrpressure,thermalhist,pressurehist,compoundsource,nel,sg,sgHall,sgNumber,commonname,chemname,mineral,formula,calcformula,cellformula,Z,Zprime,acce_code,authors,title,journal,year,volume,issue,firstpage,lastpage,doi,method,radiation,wavelength,radType,radSymbol,Rall,Robs,Rref,wRall,wRobs,wRref,RFsqd,RI,gofall,gofobs,gofgt,gofref,duplicateof,optimal,status,flags,svnrevision,date,time,onhold
+"9000123","9.876","","9.876","","9.876","","90","","90","","90","","963.259","","","","","","","","","","","","","2","F d -3 m :2","-F 4vw 2vw 3","227","","","Greigite","- Fe3 S4 -","- Fe3 S4 -","- Fe24 S32 -","8","0.0416667","","Skinner, B. J.; Erd, R. C.; Grimaldi, F. S.","Greigite, the thio-spinel of iron; a new mineral","American Mineralogist","1964","49","","543","555","","","","","","","","","","","","","","","","","","","","","","has coordinates","294031","2024-08-07","17:26:32",""

@@ -151,3 +151,26 @@ Follow-up of the three PDB entries whose metadata carry no statement (`pdb_id`, 
 
 ### `03_output/biominerals_systematic_with_properties.csv`, `biominerals_systematic_by_group.csv`, `bayes_sohncke_share.csv`
 Symmetry class and property flags of the 40 classified phases; class counts by group heading; Jeffreys posterior of the Sohncke share (median, 95% credible interval, posterior probabilities). `non_sohncke_pdb_entries.csv` has a new column `class_final` (metadata class, replaced by the follow-up class where there is one). In `sensitivity_scenarios.csv`, S0-S7 refer to the core set and E0-E8 to the full list.
+
+## Added in version 1.2.0
+
+### `01_input/rruff_ima_species_class_counts.csv`
+Number of IMA-approved mineral species per space-group class, from the RRUFF IMA Mineral List (13 Dec 2026). `record_filter`: all records, or records at ambient pressure and temperature. `rule`: `majority of records` (class with most cell-parameter records; ties are their own row), `all records in one class`, `at least one record`. `species_with_space_group` is the denominator.
+
+### `01_input/rruff_ima_coverage.csv`, `rruff_symbols_mapped_by_hand.csv`, `rruff_biomineral_crosscheck.csv`
+How many listed species have records and space groups; the space-group symbols that the RRUFF page leaves without a number and the number used here; and, for each biomineral phase, its RRUFF records by space-group number with the most frequent one.
+
+### `02_scripts/rruff_ima_aggregate_in_browser.js`
+The snippet that produced these counts. It must be pasted into the browser console on the RRUFF page, because the page is served only to interactive visitors.
+
+### `03_output/background_all_minerals.csv`
+Biominerals (full list) against all minerals: Sohncke share and share without an inversion centre, with the lower and upper counting rules. `biominerals_systematic.csv` has a new column `rruff_name`, and `biominerals_systematic_with_properties.csv` the columns `rruff_modal_sg_number` and `rruff_records`. Scenarios of the full list are now E0-E7.
+
+### `01_input/cod_origin_counts.csv` (changed)
+New column `no_space_group`: entries that have no space group in COD (one: COD 1010760, pyrite, among the geogenic-or-unspecified entries). `centrosymmetric` for that row is 234; versions up to 1.1.0 gave 235. `source` now names the labelled table.
+
+### `03_output/cod_origin_by_class_from_labelled_entries.csv`, `original_outputs_check.csv`
+The Table 3 counts recomputed from `06_original_scripts/cod_biomineral_entries_labelled.csv` (`origin`, `phases`, `entries`, `sohncke`, `noncentro_nonsohncke`, `centrosymmetric`, `no_space_group`); and facts read from the original files (`item`, `value`): size and class counts of the cached PDB table, number of 30% clusters, clusters with a tie for best resolution, clusters with a member outside the Sohncke groups, how many of the listed non-Sohncke entries the cached table holds, first and last COD download time, number of labelled and theoretical COD entries, COD entries without a space group.
+
+### `06_original_scripts/`
+The scripts of the first analysis with inputs and outputs; described in `06_original_scripts/README.md`. `cod_biomineral_entries_labelled.csv` has one row per COD entry: `phase`, `cod` (COD identifier), `mineral` (COD mineral name), `sg` (space-group symbol as in COD), `sgnum`, `centro`, `sohncke` (from gemmi; empty when COD gives no space group), `origin` (`theoretical`, `synthetic`, `biogenic`, `geogenic_or_unspecified`), `a`, `b`, `c` (Å), `beta` (°), `celltemp` and `cellpressure` (as given by COD; K and kPa in the CIF standard), `title` (first 160 characters), `source` (COD `compoundsource`, first 80 characters), `year`, `doi`. `inputs/ss2_table_c30_4col.csv`: `id` (PDB identifier), `sg` (space-group symbol), `res` (resolution, Å), `c30` (RCSB 30% sequence-cluster identifier).

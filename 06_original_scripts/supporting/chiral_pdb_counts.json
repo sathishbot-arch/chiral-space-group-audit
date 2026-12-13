@@ -1,0 +1,59 @@
+{
+ "total_xray_protein": 206458,
+ "by_sg": {
+  "P 21 21 21": {
+   "n": 46600,
+   "class": "sohncke"
+  },
+  "P 1 21 1": {
+   "n": 35310,
+   "class": "sohncke"
+  },
+  "C 1 2 1": {
+   "n": 21508,
+   "class": "sohncke"
+  },
+  "P 1": {
+   "n": 8414,
+   "class": "sohncke"
+  },
+  "P -1": {
+   "n": 36,
+   "class": "centrosymmetric"
+  },
+  "P 1 21/c 1": {
+   "n": 10,
+   "class": "centrosymmetric"
+  },
+  "P 1 21/n 1": {
+   "n": 5,
+   "class": "centrosymmetric"
+  },
+  "C 1 2/c 1": {
+   "n": 5,
+   "class": "centrosymmetric"
+  },
+  "I 41/a": {
+   "n": 4,
+   "class": "centrosymmetric"
+  },
+  "H -3": {
+   "n": 2,
+   "class": "centrosymmetric"
+  },
+  "I -4 c 2": {
+   "n": 1,
+   "class": "noncentro_non_sohncke"
+  },
+  "P -4 21 c": {
+   "n": 0,
+   "class": "noncentro_non_sohncke"
+  }
+ },
+ "cached_table_classes": {
+  "sohncke": 205596,
+  "centrosymmetric": 25,
+  "unparsed": 2,
+  "noncentro_non_sohncke": 1
+ }
+}

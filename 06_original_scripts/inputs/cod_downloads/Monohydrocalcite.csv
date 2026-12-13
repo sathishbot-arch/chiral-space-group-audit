@@ -1,0 +1,14 @@
+# Search results of SQL query from the Crystallography Open Database
+# Date and time performed: 2026-12-01T01:06:57+02:00
+# Query:
+# SELECT data.*
+# FROM
+#  data 
+# WHERE
+#  (status is null or status != 'retracted') and
+#  (((text LIKE '%Monohydrocalcite%') OR (file LIKE '%Monohydrocalcite%') OR (commonname LIKE '%Monohydrocalcite%') OR (chemname LIKE '%Monohydrocalcite%') OR (mineral LIKE '%Monohydrocalcite%')) AND duplicateof IS NULL AND (status is NULL OR status != 'errors') AND (method is NULL OR method != 'theoretical'))
+# ORDER BY file asc
+file,a,siga,b,sigb,c,sigc,alpha,sigalpha,beta,sigbeta,gamma,siggamma,vol,sigvol,celltemp,sigcelltemp,diffrtemp,sigdiffrtemp,cellpressure,sigcellpressure,diffrpressure,sigdiffrpressure,thermalhist,pressurehist,compoundsource,nel,sg,sgHall,sgNumber,commonname,chemname,mineral,formula,calcformula,cellformula,Z,Zprime,acce_code,authors,title,journal,year,volume,issue,firstpage,lastpage,doi,method,radiation,wavelength,radType,radSymbol,Rall,Robs,Rref,wRall,wRobs,wRref,RFsqd,RI,gofall,gofobs,gofgt,gofref,duplicateof,optimal,status,flags,svnrevision,date,time,onhold
+"9010479","10.5547","","10.5547","","7.5644","","90","","90","","120","","729.788","","","","","","","","","","","","Lakes Butler and Fellmongery, Robe, South Australia","4","P 31","P 31","144","","","Monohydrocalcite","- C H2 Ca O4 -","- C H2 Ca O4 -","- C9 H18 Ca9 O36 -","9","3","","Swainson, I. P.","The structure of monohydrocalcite and the phase composition of the beachrock deposits of Lake Butler and Lake Fellmongery, South Australia","American Mineralogist","2008","93","","1014","1018","10.2138/am.2008.2825","","","","","","","","","","","","","","","","","","","","","has coordinates","283850","2023-05-18","07:16:48",""
+"9012072","6.0931","","6.0931","","7.5446","","90","","90","","120","","242.574","","","","","","","","","","","","","4","P 31 2 1","P 31 2""","152","","","Monohydrocalcite","- C H2 Ca O4 -","- C H2 Ca O4 -","- C3 H6 Ca3 O12 -","3","0.5","","Effenberger, E.","Kristallstruktur und infrarot-absorptionsspektrum von synthetischem monohydrocalcit, CaCO3*H2O Substructure","Monatshefte fur Chemie","1981","112","","899","909","10.1007/BF00905061","","","","","","","","","","","","","","","","","","","","","has coordinates","283850","2023-05-18","07:16:48",""
+"9012073","10.5536","","10.5536","","7.5446","","90","","90","","120","","727.726","","","","","","","","","","","","","4","P 31","P 31","144","","","Monohydrocalcite","- C H2 Ca O4 -","- C H2 Ca O4 -","- C9 H18 Ca9 O36 -","9","3","","Effenberger, E.","Kristallstruktur und infrarot-absorptionsspektrum von synthetischem monohydrocalcit, CaCO3*H2O Superstructure","Monatshefte fur Chemie","1981","112","","899","909","10.1007/BF00905061","","","","","","","","","","","","","","","","","","","","","has coordinates","283658","2023-05-10","17:55:49",""

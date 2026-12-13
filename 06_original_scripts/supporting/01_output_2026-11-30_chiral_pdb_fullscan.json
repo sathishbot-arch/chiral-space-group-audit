@@ -1,0 +1,135 @@
+{
+ "date": "2026-11-30",
+ "total": 206458,
+ "with_sg": 206458,
+ "classes": {
+  "sohncke": 206387,
+  "centro": 66,
+  "noncentro_nonsohncke": 3,
+  "unparsed": 2
+ },
+ "non_sohncke": {
+  "P -1": [
+   "centro",
+   36
+  ],
+  "P 1 21/c 1": [
+   "centro",
+   10
+  ],
+  "C 1 2/c 1": [
+   "centro",
+   5
+  ],
+  "P 1 21/n 1": [
+   "centro",
+   5
+  ],
+  "I 41/a": [
+   "centro",
+   4
+  ],
+  "C 4 21 2": [
+   "unparsed",
+   2
+  ],
+  "H -3": [
+   "centro",
+   2
+  ],
+  "P -3": [
+   "centro",
+   2
+  ],
+  "P b c a": [
+   "centro",
+   2
+  ],
+  "I -4 2 d": [
+   "noncentro_nonsohncke",
+   1
+  ],
+  "I -4 c 2": [
+   "noncentro_nonsohncke",
+   1
+  ],
+  "P 3 1 c": [
+   "noncentro_nonsohncke",
+   1
+  ]
+ },
+ "distinct_sg_numbers": 75,
+ "distinct_symbols": 91,
+ "top12": [
+  [
+   "P 21 21 21",
+   46600,
+   22.57
+  ],
+  [
+   "P 1 21 1",
+   35310,
+   17.1
+  ],
+  [
+   "C 1 2 1",
+   21508,
+   10.42
+  ],
+  [
+   "C 2 2 21",
+   10242,
+   4.96
+  ],
+  [
+   "P 21 21 2",
+   8968,
+   4.34
+  ],
+  [
+   "P 1",
+   8414,
+   4.08
+  ],
+  [
+   "P 43 21 2",
+   7759,
+   3.76
+  ],
+  [
+   "P 41 21 2",
+   6194,
+   3.0
+  ],
+  [
+   "P 32 2 1",
+   6186,
+   3.0
+  ],
+  [
+   "P 31 2 1",
+   5870,
+   2.84
+  ],
+  [
+   "I 2 2 2",
+   4591,
+   2.22
+  ],
+  [
+   "P 61 2 2",
+   3255,
+   1.58
+  ]
+ ],
+ "crystal_systems": {
+  "orthorhombic": 74115,
+  "monoclinic": 58334,
+  "triclinic": 8450,
+  "tetragonal": 24969,
+  "trigonal": 20935,
+  "hexagonal": 15437,
+  "cubic": 4216
+ },
+ "enantiomorphic_sohncke": 46214
+}

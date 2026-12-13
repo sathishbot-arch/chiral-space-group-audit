@@ -18,4 +18,8 @@ Third-party data keep their own terms:
 - Cell parameters and entry counts from the Crystallography Open Database:
   public domain, https://www.crystallography.net/cod/
 
-The code in `02_scripts/` is covered by the MIT licence in `LICENSE`.
+- `06_original_scripts/inputs/cod_downloads/`: search results of the Crystallography Open
+  Database as downloaded, public domain; `06_original_scripts/inputs/ss2_table_c30_4col.csv`:
+  identifiers, space groups, resolutions and sequence clusters from the Protein Data Bank (CC0 1.0).
+
+The code in `02_scripts/` and in `06_original_scripts/` is covered by the MIT licence in `LICENSE`.

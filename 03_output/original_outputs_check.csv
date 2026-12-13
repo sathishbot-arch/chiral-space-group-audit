@@ -1,0 +1,15 @@
+item,value
+present,True
+cached_table_entries,205624
+cached_table_classes,"{""Sohncke"": 205596, ""Centrosymmetric"": 25, ""Unparsed"": 2, ""Noncentro_nonSohncke"": 1}"
+clusters,23658
+clusters_with_resolution_tie,952
+clusters_with_a_member_outside_sohncke,20
+listed_non_sohncke_or_unparsed_entries,71
+of_these_in_cached_table,28
+cod_download_files,22
+cod_download_first,2026-12-01T01:06:43+02:00
+cod_download_last,2026-12-01T01:09:59+02:00
+cod_labelled_entries,366
+cod_theoretical,13
+cod_entries_without_space_group,[1010760]

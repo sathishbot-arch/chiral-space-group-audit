@@ -1,0 +1,93 @@
+{
+ "table": {
+  "centro": {
+   "biogenic": 14,
+   "geogenic_or_unspecified": 235,
+   "synthetic": 77
+  },
+  "noncentro_nonsohncke": {
+   "biogenic": 0,
+   "geogenic_or_unspecified": 9,
+   "synthetic": 13
+  },
+  "sohncke": {
+   "biogenic": 0,
+   "geogenic_or_unspecified": 2,
+   "synthetic": 3
+  }
+ },
+ "phases_by_origin": {
+  "biogenic": 2,
+  "geogenic_or_unspecified": 18,
+  "synthetic": 11
+ },
+ "multi_sg": {
+  "Ferrihydrite": [
+   143,
+   163,
+   186
+  ],
+  "Fluorapatite": [
+   11,
+   176
+  ],
+  "Gypsum": [
+   12,
+   15
+  ],
+  "Magnetite": [
+   216,
+   227
+  ],
+  "Monohydrocalcite": [
+   144,
+   152
+  ],
+  "Pyrite": [
+   1,
+   205
+  ],
+  "Vaterite": [
+   15,
+   40,
+   62,
+   194
+  ]
+ },
+ "hap_cells": {
+  "a": {
+   "enamel_median": 9.4585,
+   "enamel_range": [
+    9.4343,
+    9.4623
+   ],
+   "n_enamel": 12,
+   "synthetic_median": 9.4202,
+   "synthetic_range": [
+    9.4081,
+    9.4394
+   ],
+   "n_synth": 4,
+   "U": 47.0,
+   "p": 0.006323175933220293,
+   "cliffs_delta": 0.9583333333333334
+  },
+  "c": {
+   "enamel_median": 6.881349999999999,
+   "enamel_range": [
+    6.8681,
+    6.8865
+   ],
+   "n_enamel": 12,
+   "synthetic_median": 6.8847000000000005,
+   "synthetic_range": [
+    6.8799,
+    6.8887
+   ],
+   "n_synth": 4,
+   "U": 15.0,
+   "p": 0.31648351648351647,
+   "cliffs_delta": -0.375
+  }
+ }
+}
