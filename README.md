@@ -12,7 +12,7 @@ Paper DOI: to be added after publication
 
 Proteins and biominerals both crystallize in the presence of chiral biological molecules. Does that chirality show up in the space group of the crystal?
 
-- **Proteins (positive control).** 206,387 of 206,456 protein-containing X-ray entries in the Protein Data Bank with a valid space-group symbol (99.97%; 30 November 2026) are in the 65 Sohncke space groups.
+- **Proteins (positive control).** 206,387 of 206,456 protein-containing X-ray entries in the Protein Data Bank with a valid space-group symbol (99.97%; 30 November 2026) are in the 65 Sohncke space groups. Of the 69 that are not, 50 are described by their depositors as racemic or heterochiral crystals and 17 are short peptides; two carry no explanation in their metadata.
 - **Biominerals.** Of 23 curated crystalline biominerals, 17 are centrosymmetric, 4 are polar but achiral and 2 are in Sohncke groups (8.7%; Wilson 95% CI 2.4–26.8%): monohydrocalcite (P3₁) and bassanite (I2), both hydrated, metastable phases. The share is compatible with the roughly 10% reported for all minerals.
 - **Symmetry-allowed properties.** Piezoelectricity is allowed in 99.2% of protein entries and second-harmonic generation under Kleinman symmetry in 85.6%, but in only 6 of 23 biominerals (26.1%).
 - **Biogenic vs geological entries.** All 14 biogenic entries found in the Crystallography Open Database have the space group of their geological counterparts; enamel apatite has a longer *a* axis than synthetic apatite from the same study.
@@ -21,11 +21,11 @@ Proteins and biominerals both crystallize in the presence of chiral biological m
 
 | Folder / file | Content |
 |---|---|
-| `01_input/` | Input tables: PDB counts per class and per space group, the curated biomineral table with sources, COD counts by origin, the 16 apatite cells, the reference check |
-| `02_scripts/chiral_validation.py` | All statistics, 38 consistency checks and Figures 1–4 |
+| `01_input/` | Input tables: PDB counts per class and per space group, the non-Sohncke PDB entries, the curated biomineral table with sources, COD counts by origin, the 16 apatite cells, the reference check |
+| `02_scripts/chiral_validation.py` | All statistics, 43 consistency checks and Figures 1–4 |
 | `02_scripts/build_workbook.py` | Builds `Supplementary_Workbook_S1_Chiral_Templating.xlsx` |
 | `02_scripts/fetch_original_data.py` | Downloads the per-space-group PDB counts (RCSB Search API) and the 16 COD cells |
-| `02_scripts/classify_non_sohncke_pdb.py` | Lists and pre-classifies the PDB protein entries outside the Sohncke groups |
+| `02_scripts/classify_non_sohncke_pdb.py` | Downloads the PDB protein entries outside the Sohncke groups with their metadata |
 | `02_scripts/check_references.py` | Checks the reference list against Crossref |
 | `03_output/` | Every result table (CSV), `run_summary.json`, `run_log.txt`, `software_versions.json`, figures (600 dpi PNG) |
 | `Supplementary_Workbook_S1_Chiral_Templating.xlsx` | All tables in one Excel file, with live formulas for the confidence intervals |
@@ -46,9 +46,9 @@ python chiral_validation.py        # tables, checks and figures -> ../03_output
 python build_workbook.py --public  # Excel workbook -> repository root
 ```
 
-`chiral_validation.py` needs no internet access: it reads only `01_input/`. It ends by printing a summary; `"checks_failed": []` means that all 38 consistency checks passed. The run takes a few seconds.
+`chiral_validation.py` needs no internet access: it reads only `01_input/`. It ends by printing a summary; `"checks_failed": []` means that all 43 consistency checks passed. The run takes a few seconds.
 
-The two download scripts are optional. The PDB grows every week, so a fresh download will not give the counts of 30 November 2026 that the paper reports; the snapshot used in the paper is `01_input/pdb_per_group_counts.csv`.
+The download scripts are optional. The PDB grows every week, so a fresh download will not give the counts of 30 November 2026 that the paper reports; the snapshot used in the paper is `01_input/pdb_per_group_counts.csv`.
 
 ## Method in brief
 

@@ -30,7 +30,15 @@
   "pdb_point_group_422": 19488,
   "pdb_point_group_622": 8494,
   "pdb_point_group_432": 1648,
-  "checks_total": 38,
+  "pdb_non_sohncke_entries_by_class": {
+    "Racemic, quasi-racemic or heterochiral (title)": 47,
+    "Designed peptide with internal symmetry or mixed chirality": 16,
+    "Racemic (keywords)": 3,
+    "No statement: inspect": 2,
+    "Sohncke group in a non-standard setting": 2,
+    "Short peptide, no statement": 1
+  },
+  "checks_total": 43,
   "checks_failed": []
 }
 software: {'python': '3.13.18', 'numpy': '2.5.3', 'pandas': '3.0.5', 'scipy': '1.18.1', 'statsmodels': '0.15.0', 'gemmi': '0.7.5', 'matplotlib': '3.11.2'}

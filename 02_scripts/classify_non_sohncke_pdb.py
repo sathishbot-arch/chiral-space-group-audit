@@ -13,20 +13,23 @@ This script downloads their identifiers and metadata and proposes a class for ea
     nucleic-acid-dominated     more nucleic-acid than protein entities
     check by hand              none of the above: possible annotation error
 
-The proposal is only a starting point. Open each entry, fill the columns
-final_class and checked_by, and cite the table as Supplementary Table S2.
+The proposal is only a starting point. chiral_validation.py reads the table,
+refines the classes from the titles and writes Supplementary Table S2
+(03_output/non_sohncke_pdb_entries.csv).
 
 Run on your own computer (needs internet):
     pip install requests
     python classify_non_sohncke_pdb.py
+Then:
+    python chiral_validation.py
+    python build_workbook.py
 Writes:
-    ../03_output/non_sohncke_pdb_entries.csv
+    ../01_input/non_sohncke_pdb_entries_raw.csv
     ../03_output/classify_non_sohncke_log.txt
 
-NOTE: written on 12 Dec 2026 in a session whose network could not reach
-rcsb.org, so the two requests below were NOT test-run. The search request has
-the same shape as the one in fetch_original_data.py that worked on 30 Nov 2026.
-If a request is rejected, the server's message is written to the log file.
+Run by the author on 13 Dec 2026: 71 identifiers, the same number as in the
+manuscript (66 + 3 + 2); the first search variant (with the release-date filter)
+and the GraphQL request both worked. The table of that run is in 01_input.
 """
 import csv, json, re
 from pathlib import Path
@@ -34,6 +37,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "03_output"; OUT.mkdir(exist_ok=True)
+IN = ROOT / "01_input"
 LOG = OUT / "classify_non_sohncke_log.txt"
 SEARCH = "https://search.rcsb.org/rcsbsearch/v2/query"
 GRAPHQL = "https://data.rcsb.org/graphql"
@@ -144,14 +148,14 @@ def main():
             released_after_snapshot="yes" if ((e.get("rcsb_accession_info") or {}).get("initial_release_date") or "")[:10] > SNAPSHOT else "",
             proposed_class=propose(e), final_class="", checked_by="", comment=""))
     rows.sort(key=lambda d: (d["space_group_class"], d["space_group"] or "", d["pdb_id"]))
-    out = OUT / "non_sohncke_pdb_entries.csv"
+    out = IN / "non_sohncke_pdb_entries_raw.csv"
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     log(f"-> {out.name} ({len(rows)} entries)")
     for cls in sorted({d["proposed_class"] for d in rows}):
         log(f"   {cls}: {sum(d['proposed_class'] == cls for d in rows)}")
-    log("Next: open each entry at https://www.rcsb.org/structure/<pdb_id>, fill final_class and checked_by, "
-        "then rerun build_workbook.py (the table becomes sheet NonSohncke_PDB).")
+    log("Next: python chiral_validation.py ; python build_workbook.py  (the classified table becomes sheet NonSohncke_PDB). "
+        "Entries can be opened at https://www.rcsb.org/structure/<pdb_id>.")
 
 
 if __name__ == "__main__":

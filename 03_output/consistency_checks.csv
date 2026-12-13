@@ -27,6 +27,11 @@ Per-group file reproduces enantiomorphic Sohncke total,46214,46214,PASS,
 "PDB entries in point group 432 (manuscript: 1,648)",1648,1648,PASS,
 "PDB SHG-allowed under Kleinman symmetry (review report: 176,760)",176760,176760,PASS,
 Piezo-allowed = Sohncke + 3 non-Sohncke non-centro - 432,204742,204742,PASS,All three non-Sohncke non-centrosymmetric entries are piezoelectric-allowed
+Non-Sohncke table: centrosymmetric entries = 66,66,66,PASS,
+Non-Sohncke table: non-centro non-Sohncke entries = 3,3,3,PASS,
+Non-Sohncke table: entries with the unparsed symbol = 2,2,2,PASS,
+Non-Sohncke table: per-symbol counts equal the per-space-group file,True,True,PASS,
+Non-Sohncke table: all entries released by the snapshot date (30 Nov 2026),True,True,PASS,
 Table 2 rows = 27 phases (25 + bassanite + calcium carbonate hemihydrate),27,27,PASS,
 Crystalline phases with agreed space group = 23,23,23,PASS,"27 rows - 3 amorphous - 1 vaterite. History: 22 as first submitted (miscount), 21 after the first revision, 23 with the two phases added in R2"
 Centrosymmetric phases = 17,17,17,PASS,16 after the first revision + calcium carbonate hemihydrate

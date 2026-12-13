@@ -44,6 +44,21 @@ One row per space-group symbol exactly as stored in the PDB (91 symbols). Writte
 
 `pdb_per_group_counts_TEMPLATE.csv` shows the expected format only.
 
+### non_sohncke_pdb_entries_raw.csv
+Protein-containing X-ray entries of the PDB whose space group is not a Sohncke group (69 entries) or whose symbol cannot be parsed (2 entries), released by 30 November 2026. Written by `classify_non_sohncke_pdb.py` on 13 December 2026.
+
+| Column | Description |
+|---|---|
+| `pdb_id` | PDB identifier |
+| `space_group`, `space_group_class` | Symbol as stored in the PDB and its class (`Invalid symbol` for `C 4 21 2`) |
+| `release_date`, `resolution_A` | Initial release date and resolution |
+| `title`, `keywords` | Title and keyword class of the deposition |
+| `entity_types`, `entity_descriptions` | Polymer types (`polypeptide(L)`, `polypeptide(D)`) and names of the polymer entities |
+| `longest_protein_chain` | Length of the longest protein entity in residues |
+| `released_after_snapshot` | `yes` if released after 30 November 2026 (none in this file) |
+| `proposed_class` | First classification by the download script |
+| `final_class`, `checked_by`, `comment` | Empty; for a hand check |
+
 ### biominerals_curated.csv
 The curated biomineral list (27 phases; Table 2 of the paper).
 
@@ -117,8 +132,8 @@ One row per reference of the paper (64).
 | `power_analysis.csv` | Sample sizes and power for the mineral tests |
 | `table4_property_map.csv` | Table 4 of the paper |
 | `enamel_cell_summary_from_raw.csv` | Medians and ranges recomputed from the 16 cells |
-| `consistency_checks.csv` | 38 checks: `check`, `expected`, `observed`, `result` (PASS/FAIL), `note` |
+| `consistency_checks.csv` | 43 checks: `check`, `expected`, `observed`, `result` (PASS/FAIL), `note` |
 | `run_summary.json`, `run_log.txt`, `software_versions.json` | Summary of the last run and the library versions used |
 | `fetch_log.txt` | Log of the PDB/COD download of 30 November 2026 |
 | `Fig1_…png` to `Fig4_…png` | Figures 1–4 at 600 dpi |
-| `non_sohncke_pdb_entries.csv` | Present only after `classify_non_sohncke_pdb.py` has been run: one row per non-Sohncke PDB entry with `proposed_class` and the hand-checked `final_class` |
+| `non_sohncke_pdb_entries.csv` | The 71 PDB entries of `non_sohncke_pdb_entries_raw.csv` with `class_from_metadata` (assigned from the deposited title, keywords and entity types), `basis`, and empty columns `final_class`, `checked_by`, `comment` for a later hand check |

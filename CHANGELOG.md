@@ -13,7 +13,9 @@ State of the analysis after the second revision of the manuscript.
   entry-level database comparisons reported as descriptions; seven sensitivity
   scenarios and four assumed background rates.
 - Figures 1-4 drawn by `chiral_validation.py`.
-- 38 consistency checks, all passing.
+- The 69 PDB entries outside the Sohncke groups are classified from their
+  deposition metadata (downloaded 13 December 2026).
+- 43 consistency checks, all passing.
 
 ## Earlier, unpublished versions
 

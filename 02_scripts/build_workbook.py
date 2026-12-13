@@ -99,7 +99,7 @@ lines = [
     ("Revision_Log_R2 - every change of this revision, keyed to the comments of the review report (M1-M9, minor 1-23).", BLACK),
     ("Revision_Log_R1 - the changes of the first revision (30 November 2026), kept for the record.", BLACK),
     ("References_Check - all 64 references: 47 from the first revision and 17 added in R2, with the registry that confirmed each.", BLACK),
-    ("Consistency_Checks - live arithmetic checks on the manuscript's numbers and the 38 script-level checks (PASS/FAIL).", BLACK),
+    ("Consistency_Checks - live arithmetic checks on the manuscript's numbers and the script-level checks (PASS/FAIL).", BLACK),
     ("Stats_Live - proportions with live Wilson and Clopper-Pearson 95% CIs and Cohen's h (change k or n and everything updates).", BLACK),
     ("Hypothesis_Tests - Fisher, exact binomial and exact Mann-Whitney tests; Holm adjustment over the three exploratory tests.", BLACK),
     ("Sensitivity - biomineral counts under seven alternative treatments of disputed phases and four background rates.", BLACK),
@@ -108,7 +108,7 @@ lines = [
     ("Property_Map - Table 4 of the manuscript (proteins vs biominerals), with SHG under general and under Kleinman symmetry.", BLACK),
     ("PDB_Input, COD_Input, Enamel_Input, Enamel_Raw_COD - the input data.", BLACK),
     ("PDB_PerGroup, PDB_PointGroups - PDB protein X-ray entries per space group and per point group (RCSB, 30 Nov 2026).", BLACK),
-    ("NonSohncke_PDB - the non-Sohncke PDB entries, once classify_non_sohncke_pdb.py has been run (review comment M9).", BLACK),
+    ("NonSohncke_PDB - the 69 PDB entries outside the Sohncke groups and the 2 with an unparsed symbol, classified from their deposition metadata (Supplementary Table S2).", BLACK),
     ("SpaceGroups_230 - every space group with its class and symmetry-allowed properties (gemmi 0.7.5).", BLACK),
     ("", BLACK),
     ("How to reproduce", BOLD),
@@ -363,17 +363,23 @@ df_sheet("PDB_PointGroups", pd.read_csv(OUT / "pdb_point_group_counts.csv"), [14
 ns_file = OUT / "non_sohncke_pdb_entries.csv"
 if ns_file.exists():
     nsd = pd.read_csv(ns_file).fillna("")
-    ws, r = df_sheet("NonSohncke_PDB", nsd, [8, 12, 22, 12, 10, 60, 28, 22, 50, 10, 24, 24, 14, 40],
-                     title="PDB protein X-ray entries outside the Sohncke groups (Supplementary Table S2)")
+    ws, r = df_sheet("NonSohncke_PDB", nsd, [8, 12, 22, 44, 30, 12, 10, 10, 26, 22, 70, 40, 14, 14, 30],
+                     title="PDB protein X-ray entries outside the Sohncke groups, classified from deposition metadata (Supplementary Table S2)",
+                     note="class_from_metadata is assigned by chiral_validation.py from the deposited title, keywords and entity types. Yellow rows carry no statement and should be opened by hand.")
     for i in range(r + 1, r + 1 + len(nsd)):
-        c = ws[f"{col(nsd, 'final_class')}{i}"]
-        if not c.value:
+        c = ws[f"{col(nsd, 'class_from_metadata')}{i}"]
+        if "no statement" in str(c.value).lower():
             c.fill = YELLOW
+    n0, n1 = r + 1, r + len(nsd); L = col(nsd, "class_from_metadata")
+    ws.cell(row=n1 + 2, column=1, value="Counts").font = BOLD
+    for k, lab in enumerate(sorted(nsd.class_from_metadata.unique())):
+        ws.cell(row=n1 + 3 + k, column=3, value=lab).font = BLACK
+        ws.cell(row=n1 + 3 + k, column=4, value=f'=COUNTIF({L}{n0}:{L}{n1},"{lab}")').font = BLACK
 else:
     ws = wb.create_sheet("NonSohncke_PDB")
     ws.cell(row=1, column=1, value="PDB protein X-ray entries outside the Sohncke groups (review comment M9)").font = TITLE
-    c = ws.cell(row=3, column=1, value="Not yet built. Run 02_scripts/classify_non_sohncke_pdb.py on a computer with internet access, check the "
-                                       "proposed class of each entry, then run build_workbook.py again. See Author_ToDo, item 1.")
+    c = ws.cell(row=3, column=1, value="Not yet built. Run 02_scripts/classify_non_sohncke_pdb.py on a computer with internet access, "
+                                       "then chiral_validation.py and build_workbook.py.")
     c.fill = YELLOW; c.alignment = WRAP; c.font = BLACK
     widths(ws, [120])
 sg = pd.read_csv(OUT / "space_groups_230_properties.csv")

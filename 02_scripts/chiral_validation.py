@@ -19,6 +19,8 @@ Changes in R2 (after the review report of 12 Dec 2026)
          Kleinman symmetry (point groups 422 and 622 then have no SHG, like 432).
   M8     entry-level COD tests are labelled descriptive (12 of 14 biogenic
          entries come from one study); a study-level count is reported.
+  M9     the PDB entries outside the Sohncke groups are classified from their
+         deposition metadata (01_input/non_sohncke_pdb_entries_raw.csv).
   minor  the Holm family holds only the exploratory mineral tests;
          Figures 1-4 are all drawn here (labels, intervals, panel letters).
 """
@@ -182,6 +184,48 @@ for col in PROP_COLS:
 check("PDB SHG-allowed under Kleinman symmetry (review report: 176,760)", 176760, EXACT["shg_kleinman_allowed"])
 check("Piezo-allowed = Sohncke + 3 non-Sohncke non-centro - 432", int(A["Sohncke"]) + int(A["Noncentro_nonSohncke"]) - int(by_pg.get("432", 0)),
       EXACT["piezoelectric_allowed"], "All three non-Sohncke non-centrosymmetric entries are piezoelectric-allowed")
+
+# ----------------------------------------------------------------------------
+# 1b. PDB entries outside the Sohncke groups, classified from their deposition
+#     metadata (table downloaded by classify_non_sohncke_pdb.py)
+# ----------------------------------------------------------------------------
+NS_COUNTS = {}
+ns_raw = IN / "non_sohncke_pdb_entries_raw.csv"
+if ns_raw.exists():
+    ns = pd.read_csv(ns_raw).fillna("")
+    T_RACEMIC = r"racem|\brac-|heterochiral"
+    T_DESIGN = r"symmetric peptide design|mixed chirality|designed macrocycle"
+    def ns_class(r):
+        if r.space_group_class == "Invalid symbol":
+            return "Sohncke group in a non-standard setting"
+        if pd.Series([r.title]).str.contains(T_RACEMIC, case=False, regex=True).iloc[0]:
+            return "Racemic, quasi-racemic or heterochiral (title)"
+        if pd.Series([r.title]).str.contains(T_DESIGN, case=False, regex=True).iloc[0]:
+            return "Designed peptide with internal symmetry or mixed chirality"
+        if str(r.proposed_class).startswith("racemic"):
+            return "Racemic (keywords)"
+        if int(r.longest_protein_chain) < 20:
+            return "Short peptide, no statement"
+        return "No statement: inspect"
+    ns["class_from_metadata"] = [ns_class(r) for r in ns.itertuples()]
+    ns["basis"] = "deposited title, keywords and entity types; entry not opened"
+    keep = ["pdb_id", "space_group", "space_group_class", "class_from_metadata", "basis", "release_date", "resolution_A",
+            "longest_protein_chain", "entity_types", "keywords", "title", "entity_descriptions", "final_class", "checked_by", "comment"]
+    ns = ns[keep].sort_values(["space_group_class", "class_from_metadata", "space_group", "pdb_id"])
+    ns.to_csv(OUT / "non_sohncke_pdb_entries.csv", index=False)
+    NS_COUNTS = ns.class_from_metadata.value_counts().to_dict()
+    ns_cls = ns.space_group_class.value_counts().to_dict()
+    check("Non-Sohncke table: centrosymmetric entries = 66", int(A["Centrosymmetric"]), int(ns_cls.get("Centrosymmetric", 0)))
+    check("Non-Sohncke table: non-centro non-Sohncke entries = 3", int(A["Noncentro_nonSohncke"]), int(ns_cls.get("Noncentro_nonSohncke", 0)))
+    check("Non-Sohncke table: entries with the unparsed symbol = 2", int(A["Unparsed"]), int(ns_cls.get("Invalid symbol", 0)))
+    per_sym = pg.set_index("symbol")["count"]
+    check("Non-Sohncke table: per-symbol counts equal the per-space-group file", True,
+          all(int(per_sym.get(sym, -1)) == int(n) for sym, n in ns.space_group.value_counts().items()))
+    check("Non-Sohncke table: all entries released by the snapshot date (30 Nov 2026)", True, bool((ns.release_date <= "2026-11-30").all()))
+    n_nonS = int((ns.space_group_class != "Invalid symbol").sum())
+    for lab, k in NS_COUNTS.items():
+        if lab != "Sohncke group in a non-standard setting":
+            rows_stats.append(dict(analysis="share", label=f"PDB non-Sohncke entries: {lab}", k=int(k), n=n_nonS, estimate=k / n_nonS))
 
 # ----------------------------------------------------------------------------
 # 2. Biominerals: recount from the table itself
@@ -532,6 +576,7 @@ summary = dict(revision="R2", n_biominerals=n_bm, sohncke=k_s, noncentro_nonsohn
                pdb_total=total, pdb_parsed=parsed, pdb_property_counts=EXACT,
                pdb_point_group_422=int(by_pg.get("422", 0)), pdb_point_group_622=int(by_pg.get("622", 0)),
                pdb_point_group_432=int(by_pg.get("432", 0)),
+               pdb_non_sohncke_entries_by_class=NS_COUNTS,
                checks_total=len(rows_checks),
                checks_failed=[c["check"] for c in rows_checks if c["result"] == "FAIL"])
 json.dump(summary, open(OUT / "run_summary.json", "w"), indent=2, default=int)
