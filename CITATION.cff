@@ -1,4 +1,3 @@
-# AUTHOR: after Zenodo assigns the DOI, fill in the three lines marked TODO and delete these comment lines.
 cff-version: 1.2.0
 message: "If you use this data or code, please cite the paper and this repository."
 type: software
@@ -14,10 +13,9 @@ authors:
     orcid: "https://orcid.org/0000-0001-5145-6962"
     affiliation: "Instituto Politécnico Nacional (IPN), CICATA Altamira, Mexico"
 version: "1.0.0"
-date-released: "2026-12-12"   # TODO: date of the GitHub release
+date-released: "2026-12-13"
 license: MIT
-repository-code: "https://github.com/YOUR-USER/chiral-space-group-audit"   # TODO
-doi: "10.5281/zenodo.0000000"   # TODO: DOI from Zenodo
+repository-code: "https://github.com/sathishbot-arch/chiral-space-group-audit"
 keywords:
   - Sohncke space groups
   - chirality

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 - first public release (prepared 12 December 2026)
+## 1.0.0 - first public release (13 December 2026)
 
 State of the analysis after the second revision of the manuscript.
 
