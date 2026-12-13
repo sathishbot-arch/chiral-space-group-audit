@@ -60,21 +60,28 @@ def term(attribute, operator, value):
 
 
 def search_ids():
-    q = {"query": {"type": "group", "logical_operator": "and", "nodes": [
-            term("exptl.method", "exact_match", "X-RAY DIFFRACTION"),
+    """Try the query with the release-date filter first, then without it (the PDB has grown since the snapshot)."""
+    base = [term("exptl.method", "exact_match", "X-RAY DIFFRACTION"),
             term("rcsb_entry_info.polymer_entity_count_protein", "greater", 0),
-            term("symmetry.space_group_name_H_M", "in", list(SYMBOLS)),
-            term("rcsb_accession_info.initial_release_date", "less_or_equal", SNAPSHOT)]},
-         "return_type": "entry", "request_options": {"return_all_hits": True}}
-    r = requests.post(SEARCH, json=q, timeout=120)
-    if r.status_code != 200:
-        log(f"search: HTTP {r.status_code}\nREQUEST: {json.dumps(q)}\nRESPONSE: {r.text[:1000]}")
-        return []
-    js = r.json()
-    ids = [h["identifier"] for h in js.get("result_set", [])]
-    log(f"search: total_count = {js.get('total_count')}; {len(ids)} identifiers "
-        f"(manuscript: {EXPECTED}). " + ("MATCH" if len(ids) == EXPECTED else "DIFFERENT - list the differences in the paper"))
-    return ids
+            term("symmetry.space_group_name_H_M", "in", list(SYMBOLS))]
+    variants = [("with release date <= " + SNAPSHOT, base + [term("rcsb_accession_info.initial_release_date", "less_or_equal", SNAPSHOT)]),
+                ("with release date <= " + SNAPSHOT + "T23:59:59Z", base + [term("rcsb_accession_info.initial_release_date", "less_or_equal", SNAPSHOT + "T23:59:59Z")]),
+                ("without a date filter", base)]
+    for label, nodes in variants:
+        q = {"query": {"type": "group", "logical_operator": "and", "nodes": nodes},
+             "return_type": "entry", "request_options": {"return_all_hits": True}}
+        r = requests.post(SEARCH, json=q, timeout=120)
+        if r.status_code == 204:
+            log(f"search ({label}): no hits"); continue
+        if r.status_code != 200:
+            log(f"search ({label}): HTTP {r.status_code}\nREQUEST: {json.dumps(q)}\nRESPONSE: {r.text[:1000]}")
+            continue
+        js = r.json()
+        ids = [h["identifier"] for h in js.get("result_set", [])]
+        log(f"search ({label}): total_count = {js.get('total_count')}; {len(ids)} identifiers "
+            f"(manuscript: {EXPECTED}). " + ("MATCH" if len(ids) == EXPECTED else "DIFFERENT - entries released after the snapshot are marked in the table"))
+        return ids
+    return []
 
 
 QUERY = """query($ids: [String!]!) { entries(entry_ids: $ids) {
@@ -117,7 +124,10 @@ def main():
         log("No identifiers - nothing written."); return
     r = requests.post(GRAPHQL, json={"query": QUERY, "variables": {"ids": ids}}, timeout=120)
     if r.status_code != 200 or "errors" in r.json():
-        log(f"graphql: HTTP {r.status_code}\nRESPONSE: {r.text[:1500]}"); return
+        log(f"graphql: HTTP {r.status_code}\nRESPONSE: {r.text[:1500]}")
+        out = OUT / "non_sohncke_pdb_ids.txt"
+        out.write_text("\n".join(ids) + "\n", encoding="utf-8")
+        log(f"The identifiers were saved to {out.name}; the metadata request failed, so no table was written."); return
     rows = []
     for e in r.json()["data"]["entries"]:
         sym = (e.get("symmetry") or {}).get("space_group_name_H_M")
@@ -131,6 +141,7 @@ def main():
             entity_types="; ".join(sorted({(x.get("entity_poly") or {}).get("type") or "" for x in ents})),
             entity_descriptions="; ".join((x.get("rcsb_polymer_entity") or {}).get("pdbx_description") or "" for x in ents)[:300],
             longest_protein_chain=max([(x.get("entity_poly") or {}).get("rcsb_sample_sequence_length") or 0 for x in ents] or [0]),
+            released_after_snapshot="yes" if ((e.get("rcsb_accession_info") or {}).get("initial_release_date") or "")[:10] > SNAPSHOT else "",
             proposed_class=propose(e), final_class="", checked_by="", comment=""))
     rows.sort(key=lambda d: (d["space_group_class"], d["space_group"] or "", d["pdb_id"]))
     out = OUT / "non_sohncke_pdb_entries.csv"
