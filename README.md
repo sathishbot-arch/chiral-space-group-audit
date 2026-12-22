@@ -8,7 +8,7 @@ Repository: https://github.com/sathishbot-arch/chiral-space-group-audit
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25156384.svg)](https://doi.org/10.5281/zenodo.25156384)
 
-Version 1.3.0 (title of the paper, final reference check, Figures 1–4 drawn and numbered as in the paper): DOI on its Zenodo record (reached through the all-versions DOI below)  
+Version 1.3.0 (title of the paper, final reference check, Figures 1–4 drawn and numbered as in the paper): https://doi.org/10.5281/zenodo.25547287  
 Version 1.2.0 (42 phases, mineral background, original scripts): https://doi.org/10.5281/zenodo.25164756  
 Version 1.1.0 (40 biomineral phases, no mineral background): https://doi.org/10.5281/zenodo.25157738  
 Version 1.0.0 (first release; 23 curated biomineral phases): https://doi.org/10.5281/zenodo.25156385  
