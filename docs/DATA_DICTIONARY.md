@@ -106,17 +106,20 @@ Unit cells of the 16 apatite refinements of Wilson *et al.* (1999), read from th
 `enamel_cell_summary.csv` holds the medians and ranges as first reported; `enamel_cells_raw_TEMPLATE.csv` is an empty template.
 
 ### references_check.csv
-One row per reference of the paper (64).
+One row per reference checked (72): the 71 references of the paper and one removed after an erratum.
 
 | Column | Description |
 |---|---|
 | `ref_id` | Short key; `NEW_` and `R2_` mark references added in the first and second revision |
 | `citation_in_manuscript`, `doi_in_manuscript` | As cited |
-| `status` | `VERIFIED (PubMed)`, `VERIFIED (Crossref)`, `NEW ... VERIFIED`, or `NO DOI FOUND (Crossref search)` |
+| `status` | `VERIFIED (PubMed)`, `VERIFIED (Crossref)`, `NEW ... VERIFIED`, `NO DOI FOUND (Crossref search)`, or `REMOVED (erratum 2025)` |
 | `registry`, `pmid`, `doi_from_registry`, `title_from_registry` | What the registry returned |
 | `authors_volume_pages_match` | Result of comparing the citation with the registry record |
 | `note` | What was read of the source, and open points |
 | `checked_on` | Date of the check |
+| `final_check_2026-12-22` | Final check: Crossref record compared on authors, year, volume and pages, with retraction and correction notices |
+| `claim_checked_against` | What the cited claim was compared with: `full text`, `abstract`, `title and record`, `citing paper`, `keywords and PDB record` or `erratum` |
+| `claim_note` | What the source says on the point cited, and any change made to the manuscript |
 
 ## 03_output (written by `chiral_validation.py`)
 
@@ -132,7 +135,7 @@ One row per reference of the paper (64).
 | `power_analysis.csv` | Sample sizes and power for the mineral tests |
 | `table4_property_map.csv` | Table 4 of the paper |
 | `enamel_cell_summary_from_raw.csv` | Medians and ranges recomputed from the 16 cells |
-| `consistency_checks.csv` | 43 checks: `check`, `expected`, `observed`, `result` (PASS/FAIL), `note` |
+| `consistency_checks.csv` | 94 checks: `check`, `expected`, `observed`, `result` (PASS/FAIL), `note` |
 | `run_summary.json`, `run_log.txt`, `software_versions.json` | Summary of the last run and the library versions used |
 | `fetch_log.txt` | Log of the PDB/COD download of 30 November 2026 |
 | `Fig1_…png` to `Fig4_…png` | Figures 1–4 at 600 dpi |

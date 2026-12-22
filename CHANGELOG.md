@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.3.0 - 22 December 2026
+
+Matches the manuscript prepared for Acta Crystallographica Section B. No input table, result
+table or statistic changes; all 94 consistency checks pass.
+
+- Title of the paper: "Chiral molecules, achiral space groups: protein crystals and biominerals
+  compared" (Kamaraj, Sánchez-Olmos, Sánchez-Cárdenas & Jenivi), in the README, `CITATION.cff`,
+  `.zenodo.json`, the scripts and the workbook.
+- Reference check (`01_input/references_check.csv`): every reference checked again on
+  22 December 2026 (all 69 DOIs at Crossref, with retraction and correction notices), with three
+  new columns that record what each cited claim was checked against. Brittain et al. (2022) is
+  marked `REMOVED (erratum 2025)`: its erratum (Biomed. Opt. Express 17, 511;
+  https://doi.org/10.1364/BOE.587992) states that the structures imaged as otoconia were corpora
+  amylacea, and the paper no longer cites it. The note for Chèvre et al. (2026) now records that
+  its solid-state NMR data support the orthorhombic description of calcium carbonate hemihydrate.
+- Figures: drawn one journal column wide (8.85 cm, 600 dpi, Arial-compatible lettering) and
+  numbered as in the paper. `Fig3_symmetry_allowed_properties_600dpi.png` (was Figure 4) and
+  `Fig4_symmetry_ladder_600dpi.png` (was Figure 3); the drawings are the same files as those
+  submitted with the paper.
+- Workbook: rebuilt with the new reference columns; the README of the workbook and of the
+  repository describe the final check. README: the follow-up of the three PDB entries and the
+  mineral background are described as in the paper.
+
 ## 1.2.0 - 13 December 2026 (https://doi.org/10.5281/zenodo.25164756)
 
 - Mineral background: class counts for all IMA-approved mineral species with a space group
