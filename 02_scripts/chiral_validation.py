@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 chiral_validation.py - statistics, symmetry-property audit and Figures 1-4 for
-"Chiral molecules, achiral space groups: a symmetry audit of protein crystals
-and biominerals" (Kamaraj). Revision R3, 13 December 2026.
+"Chiral molecules, achiral space groups: protein crystals and biominerals
+compared" (Kamaraj, Sánchez-Olmos, Sánchez-Cárdenas & Jenivi). Version 1.3.0,
+22 December 2026 (one-column figures, numbered as in the paper).
 
 Reads every number from ../01_input and writes every result to ../03_output.
 Nothing is typed in by hand inside the analysis: if an input changes, rerun.
@@ -677,25 +678,37 @@ t4 = pd.DataFrame(t4)
 t4.to_csv(OUT / "table4_property_map.csv", index=False)
 
 # ----------------------------------------------------------------------------
-# 7. Figures (600 dpi PNG; widths set for a 183 mm page, smallest text 7 pt)
+# 7. Figures (600 dpi PNG, one journal column = 88.5 mm wide; lettering 7-8 pt, Arial-compatible font)
 # ----------------------------------------------------------------------------
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9,
-                     "legend.fontsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Arial", "Helvetica", "DejaVu Sans"],
+                     "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic",
+                     "mathtext.bf": "Liberation Sans:bold",
+                     "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
+                     "legend.fontsize": 7.5, "xtick.labelsize": 7, "ytick.labelsize": 7,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "normal",
                      "axes.titlelocation": "left", "legend.frameon": False, "xtick.direction": "out",
-                     "ytick.direction": "out", "savefig.dpi": 600, "savefig.bbox": "tight",
+                     "ytick.direction": "out", "axes.linewidth": 0.7, "xtick.major.width": 0.7, "ytick.major.width": 0.7,
+                     "hatch.linewidth": 0.6, "savefig.dpi": 600, "savefig.bbox": "tight", "savefig.pad_inches": 0.03,
                      "pdf.fonttype": 42, "ps.fonttype": 42})
 C = {"Sohncke": "#1b9e77", "Noncentro_nonSohncke": "#d95f02", "Centrosymmetric": "#7570b3"}
 HATCH = {"Sohncke": "", "Noncentro_nonSohncke": "////", "Centrosymmetric": ""}
 PROT, BIOM = "#1b9e77", "#d95f02"
-PAGE_W = 7.2
+COL_W = 8.85 / 2.54          # one column of Acta Cryst. (IUCr artwork guide: 8.85 cm)
+PAGE_W = COL_W               # kept for older code that refers to the page width
 
 
 def finish(fig, name):
     fig.savefig(OUT / name)
     if FIG_HOOK:
-        FIG_HOOK(fig, name, PAGE_W)
+        FIG_HOOK(fig, name, COL_W)
     plt.close(fig)
+
+
+def header_bars(ax, y, left_text, right_text=None, size=8, right_size=7.5):
+    """Row label above a bar: label at the left edge, optional value at the right edge (data coordinates 0-100)."""
+    ax.text(0, y, left_text, ha="left", va="bottom", fontsize=size)
+    if right_text:
+        ax.text(100, y, right_text, ha="right", va="bottom", fontsize=right_size)
 
 
 # Methods: Fig1_symmetry_classes_600dpi.png
@@ -703,8 +716,9 @@ def finish(fig, name):
 #    The full biomineral list is the published list classified by fixed rules; the core set is the curated subset inside it.
 #    The row for all minerals holds the IMA-approved species with a space group in the RRUFF list (class by majority of records;
 #    grey = species whose records are tied between classes).
-# 2. Bar segments are the class shares in percent; the two PDB entries with an unparsable symbol are left out.
-# 3. The numbers on the right repeat the three shares in the order Sohncke / non-centrosymmetric non-Sohncke / centrosymmetric.
+# 2. Bar segments are the class shares in percent; the two PDB entries with an unparsable symbol and the one COD entry
+#    without a space group are left out.
+# 3. The number at the right of each row label is the Sohncke share (%).
 # 4. Black whiskers are Wilson 95% intervals of the Sohncke share, drawn only for rows with fewer than 100 items.
 def figure1():
     bars = [("PDB proteins, all entries", parsed, A["Sohncke"], A["Noncentro_nonSohncke"], A["Centrosymmetric"]),
@@ -716,32 +730,33 @@ def figure1():
                    ("Synthetic", "COD, synthetic")]:
         r = cod.loc[o]
         bars.append((lab, with_sg(o), r.sohncke, r.noncentro_nonsohncke, r.centrosymmetric))
-    fig = plt.figure(figsize=(PAGE_W, 4.4))
-    ax = fig.add_axes([0.25, 0.29, 0.44, 0.65])
-    for i, (lab, tot, s, n_, c) in enumerate(bars[::-1]):
+    fig = plt.figure(figsize=(COL_W, 5.3))
+    ax = fig.add_axes([0.03, 0.30, 0.94, 0.66])
+    nb = len(bars)
+    for k, (lab, tot, s, n_, c) in enumerate(bars):
+        i = nb - 1 - k                        # first row at the top
         left = 0
         for v, key in [(s, "Sohncke"), (n_, "Noncentro_nonSohncke"), (c, "Centrosymmetric")]:
-            ax.barh(i, 100 * v / tot, left=left, color=C[key], edgecolor="white", linewidth=0.6, hatch=HATCH[key], height=0.62)
+            ax.barh(i, 100 * v / tot, left=left, color=C[key], edgecolor="white", linewidth=0.5, hatch=HATCH[key], height=0.42)
             left += 100 * v / tot
         if left < 99.5:   # species whose records are tied between classes
-            ax.barh(i, 100 - left, left=left, color="#C8C8C8", edgecolor="white", linewidth=0.6, height=0.62)
+            ax.barh(i, 100 - left, left=left, color="#C8C8C8", edgecolor="white", linewidth=0.5, height=0.42)
         if tot < 100:
             lo, hi = wilson(int(s), int(tot))
             ax.errorbar(100 * s / tot, i, xerr=[[max(0.0, 100 * (s / tot - lo))], [max(0.0, 100 * (hi - s / tot))]], color="black",
-                        capsize=3, lw=1.1, zorder=5)
-        txt = (f"{100*s/tot:.2f} / {100*n_/tot:.3f} / {100*c/tot:.3f}" if lab.startswith("PDB")
-               else f"{100*s/tot:.1f} / {100*n_/tot:.1f} / {100*c/tot:.1f}")
-        ax.text(103, i, txt, va="center", fontsize=8)
-    ax.text(103, len(bars) - 0.42, "Sohncke / NC / centro (%)", va="bottom", fontsize=8, color="#444444")
-    ax.set_yticks(range(len(bars)))
-    ax.set_yticklabels([f"{b[0]}\nn = {b[1]:,}" for b in bars[::-1]], fontsize=8, linespacing=1.1)
-    ax.set_xlim(0, 100); ax.set_ylim(-0.6, len(bars) - 0.1)
-    ax.set_xlabel("Share of entries or phases (%)")
+                        capsize=2.5, lw=0.9, capthick=0.9, zorder=5)
+        share = f"{100*s/tot:.2f}%" if lab.startswith("PDB") else f"{100*s/tot:.1f}%"
+        header_bars(ax, i + 0.25, f"{lab} (n = {tot:,})", share)
+    ax.text(100, nb - 0.08 + 0.42, "Sohncke share", ha="right", va="bottom", fontsize=7.5, color="#444444")
+    ax.set_yticks([]); ax.spines["left"].set_visible(False)
+    ax.set_xlim(0, 100); ax.set_ylim(-0.45, nb - 0.05 + 0.42)
+    ax.set_xticks(range(0, 101, 20)); ax.set_xlabel("Share of entries or phases (%)")
     handles = [Patch(facecolor=C[k], hatch=HATCH[k], edgecolor="white") for k in C]
     handles.append(Patch(facecolor="#C8C8C8", edgecolor="white"))
-    handles.append(plt.Line2D([0], [0], color="black", lw=1.1, marker="|", markersize=6))
-    ax.legend(handles, ["Sohncke", "Non-centrosymmetric, non-Sohncke (NC)", "Centrosymmetric", "No majority class (minerals only)", "95% CI of Sohncke share (n < 100)"],
-              loc="upper center", bbox_to_anchor=(0.55, -0.17), ncol=2, fontsize=8, columnspacing=1.5)
+    handles.append(plt.Line2D([0], [0], color="black", lw=0.9, marker="|", markersize=5))
+    ax.legend(handles, ["Sohncke", "Non-centrosymmetric, non-Sohncke", "Centrosymmetric", "No majority class (minerals only)",
+                        "95% CI of the Sohncke share (n < 100)"],
+              loc="upper left", bbox_to_anchor=(0.0, -0.13), ncol=1, handlelength=1.6, labelspacing=0.35)
     return fig
 
 
@@ -752,99 +767,112 @@ def figure1():
 # 4. Each panel title gives the exact two-sided Mann-Whitney p value for enamel against synthetic.
 # 5. The lowest enamel a value (COD 9002219) is labelled because it is the only one inside the synthetic range.
 def figure2():
-    fig, axes = plt.subplots(1, 2, figsize=(PAGE_W, 3.1))
+    fig, axes = plt.subplots(2, 1, figsize=(COL_W, 4.9))
     rng = np.random.default_rng(1)
-    groups = [("synthetic", "#7570b3", "o", "Synthetic\napatite"), ("enamel", "#1b9e77", "s", "Human\nenamel")]   # two lines: the labels stay apart
-    for ax_, axis, letter in zip(axes, ["a", "c"], ["a", "b"]):
+    groups = [("synthetic", "#7570b3", "o", "Synthetic apatite"), ("enamel", "#1b9e77", "s", "Human enamel")]
+    for ax_, axis, letter in zip(axes, ["a", "c"], ["(a)", "(b)"]):
         for x, (g, col, mk, lab) in enumerate(groups):
             sub = cells.loc[cells.group == g]
             v = sub[f"{axis}_A"].to_numpy()
             jit = rng.uniform(-0.09, 0.09, len(v))
-            ax_.scatter(x + jit, v, s=20, color=col, marker=mk, zorder=3, linewidths=0)
-            ax_.hlines(np.median(v), x - 0.24, x + 0.24, color="black", lw=1.4, zorder=4)
+            ax_.scatter(x + jit, v, s=14, color=col, marker=mk, zorder=3, linewidths=0)
+            ax_.hlines(np.median(v), x - 0.24, x + 0.24, color="black", lw=1.2, zorder=4)
             if axis == "a" and g == "enamel":
                 j = int(np.argmin(v))
-                ax_.annotate(f"COD {int(sub.cod_id.iloc[j])}", (x + jit[j], v[j]), xytext=(x + 0.3, v[j] - 0.006),
-                             fontsize=8, va="center", arrowprops=dict(arrowstyle="-", lw=0.6, color="#444444", shrinkB=3))
+                ax_.annotate(f"COD {int(sub.cod_id.iloc[j])}", (x + jit[j], v[j]), xytext=(x + 0.32, v[j] - 0.004),
+                             fontsize=7.5, va="center", arrowprops=dict(arrowstyle="-", lw=0.5, color="#444444", shrinkB=2))
         e_ = cells.loc[cells.group == "enamel", f"{axis}_A"]; s_ = cells.loc[cells.group == "synthetic", f"{axis}_A"]
         p_ = stats.mannwhitneyu(e_, s_, alternative="two-sided", method="exact").pvalue
         verdict = "longer in enamel" if (p_ < ALPHA and np.median(e_) > np.median(s_)) else "shorter in enamel" if p_ < ALPHA else "no clear difference"
         ax_.set_title(f"${axis}$ axis: {verdict} (exact p = {p_:.3f})" if p_ < 0.01 else f"${axis}$ axis: {verdict} (exact p = {p_:.2f})")
         ax_.set_xticks([0, 1])
-        ax_.set_xticklabels([f"{lab}\nn = {int((cells.group == g).sum())}" for g, _, _, lab in groups], fontsize=8)
-        ax_.set_ylabel(f"${axis}$ (Å)"); ax_.set_xlim(-0.6, 1.9 if axis == "a" else 1.6)
+        ax_.set_xticklabels([f"{lab}\nn = {int((cells.group == g).sum())}" for g, _, _, lab in groups], fontsize=7)
+        ax_.set_ylabel(f"${axis}$ (Å)"); ax_.set_xlim(-0.55, 1.95)
         ax_.margins(y=0.12)
-        ax_.text(-0.2, 1.04, letter, transform=ax_.transAxes, fontweight="bold", fontsize=10, va="bottom")
-    fig.subplots_adjust(wspace=0.42)
+        ax_.text(-0.2, 1.02, letter, transform=ax_.transAxes, fontweight="bold", fontsize=8, va="bottom")
+    fig.subplots_adjust(hspace=0.55, left=0.2)
     return fig
 
 
-# Methods: Fig3_symmetry_ladder_600dpi.png
+# Methods: Fig4_symmetry_ladder_600dpi.png  (Figure 4 of the paper)
 # 1. Schematic, not a data plot: rows are levels of structure, from the building block to the crystal shape.
-# 2. The two middle columns state how chirality appears at that level in protein crystals and in biominerals.
+# 2. For each level, the two boxes state how chirality appears in protein crystals (left) and in biominerals (right).
 # 3. Numbers in the space-group and property rows are the counts computed above (PDB entries; phases of the full biomineral list).
-# 4. The last column names the source for each row.
-def figure3():
-    rows = [("Building block", "Chiral\n(L-amino acids)", "Achiral ions\n(Ca²⁺, CO₃²⁻, PO₄³⁻)", "Chemistry"),
-            ("Crystal structure\n(space group)", f"Sohncke groups only\n({100*A['Sohncke']/parsed:.2f}% of entries)",
+# 4. The grey text at the right of each level names the source.
+def figure_ladder():
+    rows = [("Building block", "Chiral\n(L-amino acids)", r"Achiral ions" "\n" r"(Ca$^{2+}$, CO$_3^{2-}$, PO$_4^{3-}$)", "Chemistry"),
+            ("Crystal structure (space group)", f"Sohncke groups only\n({100*A['Sohncke']/parsed:.2f}% of entries)",
              f"Centrosymmetric in\n{e_c} of {n_ex} phases", "This work"),
-            ("Symmetry-allowed\nproperties", f"Piezoelectricity\nallowed in {100*EXACT['piezoelectric_allowed']/parsed:.1f}%",
+            ("Symmetry-allowed properties", f"Piezoelectricity\nallowed in {100*EXACT['piezoelectric_allowed']/parsed:.1f}%",
              f"Piezoelectricity\nforbidden in {n_ex - EX_PROP['piezoelectric_allowed']} of {n_ex}", "This work"),
-            ("Strain, defects,\ninclusions", "Solvent channels,\ndisorder", "Occluded proteins,\nanisotropic distortion", "Pokroy et al.;\nBerman et al."),
-            ("Surfaces and steps", "Chiral contact\nsurfaces", "Chiral steps on\nachiral calcite", "Orme et al.;\nHazen & Sholl"),
-            ("Crystal shape\nand hierarchy", "Chiral by default", "Handed calcite and\nvaterite forms", "Orme et al.;\nJiang et al.")]
-    fig, ax = plt.subplots(figsize=(PAGE_W, 4.0))
-    ax.set_xlim(0, 11.3); ax.set_ylim(0, len(rows) + 0.75); ax.axis("off")
-    xs = [4.45, 7.25, 10.0]; w = 2.55; h = 0.74
-    for x, head in zip(xs, ["Protein crystals", "Biominerals", "Evidence"]):
-        ax.text(x, len(rows) + 0.35, head, ha="center", va="center", fontsize=9, fontweight="bold")
+            ("Strain, defects, inclusions", "Solvent channels,\ndisorder", "Occluded proteins,\nanisotropic distortion", "Pokroy et al.; Berman et al."),
+            ("Surfaces and steps", "Chiral contact\nsurfaces", "Chiral steps on\nachiral calcite", "Orme et al.; Hazen & Sholl"),
+            ("Crystal shape and hierarchy", "Chiral by default", "Handed calcite and\nvaterite forms", "Orme et al.; Jiang et al.")]
+    W_, row_h, top = 8.6 / 2.54, 0.74, 0.30     # 8.6 cm plus the saving margin stays under one column
+    H_ = top + len(rows) * row_h + 0.05
+    fig = plt.figure(figsize=(W_, H_))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W_); ax.set_ylim(0, H_); ax.axis("off")
+    pad, gap = 0.04, 0.12
+    bw = (W_ - 2 * pad - gap) / 2
+    xs = [pad + bw / 2, pad + bw + gap + bw / 2]
+    for x, head in zip(xs, ["Protein crystals", "Biominerals"]):
+        ax.text(x, H_ - top / 2, head, ha="center", va="center", fontsize=8, fontweight="bold")
     for i, (lab, prot, biom, ev) in enumerate(rows):
-        y = len(rows) - 0.5 - i
-        ax.text(0.05, y, lab, ha="left", va="center", fontsize=9, fontweight="bold")
-        for x, txt, face in zip(xs, [prot, biom, ev], ["#dff2ec", "#fbe6d4", "#ededed"]):
-            ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.02,rounding_size=0.08",
-                                        facecolor=face, edgecolor="#7a7a7a", linewidth=0.7))
-            ax.text(x, y, txt, ha="center", va="center", fontsize=8)
+        y0 = H_ - top - (i + 1) * row_h            # bottom of this level
+        ax.text(pad, y0 + row_h - 0.04, lab, ha="left", va="top", fontsize=8, fontweight="bold")
+        ax.text(W_ - pad, y0 + row_h - 0.045, ev, ha="right", va="top", fontsize=7, color="#555555")
+        bh = row_h - 0.27
+        for x, txt, face in zip(xs, [prot, biom], ["#dff2ec", "#fbe6d4"]):
+            ax.add_patch(FancyBboxPatch((x - bw / 2 + 0.02, y0 + 0.04), bw - 0.04, bh, boxstyle="round,pad=0.0,rounding_size=0.05",
+                                        facecolor=face, edgecolor="#7a7a7a", linewidth=0.6))
+            ax.text(x, y0 + 0.04 + bh / 2, txt, ha="center", va="center", fontsize=7.5, linespacing=1.1)
     return fig
 
 
-# Methods: Fig4_symmetry_allowed_properties_600dpi.png
+# Methods: Fig3_symmetry_allowed_properties_600dpi.png  (Figure 3 of the paper)
 # 1. For each space group the point group decides whether a property may be non-zero (rules in Section 2.5 of the paper).
 # 2. Green bars: share of parsed PDB protein X-ray entries whose space group allows the property (per-space-group counts).
 # 3. Orange bars: share of the crystalline phases of the full biomineral list that allow it; whiskers are Wilson 95% intervals.
 # 4. SHG is shown under Kleinman symmetry, which also removes point groups 422 and 622; piezoelectricity is not affected.
 # 5. Rows follow the order of Table 4 (the general-symmetry SHG row of Table 4 equals the piezoelectricity row and is not repeated).
-def figure4():
+def figure_properties():
     d = t4[t4.property != "SHG, general symmetry"].reset_index(drop=True)
     labels = ["Sohncke space group", "Optical activity", "Piezoelectricity", "SHG (Kleinman symmetry)", "Pyroelectricity (polar)"]
-    fig = plt.figure(figsize=(PAGE_W, 3.5))
-    ax = fig.add_axes([0.25, 0.27, 0.70, 0.68])
-    y = np.arange(len(d))[::-1]
-    ax.barh(y + 0.2, 100 * d.pdb_share, height=0.38, color=PROT, label=f"Protein crystals (PDB entries, n = {parsed:,})")
-    ax.barh(y - 0.2, 100 * d.biomineral_share, height=0.38, color=BIOM, hatch="////", edgecolor="white", linewidth=0,
+    fig = plt.figure(figsize=(COL_W, 4.0))
+    ax = fig.add_axes([0.03, 0.25, 0.94, 0.73])
+    n_ = len(d)
+    y = np.arange(n_)[::-1].astype(float)
+    ax.barh(y + 0.08, 100 * d.pdb_share, height=0.22, color=PROT, label=f"Protein crystals (PDB entries, n = {parsed:,})")
+    ax.barh(y - 0.18, 100 * d.biomineral_share, height=0.22, color=BIOM, hatch="////", edgecolor="white", linewidth=0,
             label=f"Biominerals (phases, n = {n_ex})")
-    ax.errorbar(100 * d.biomineral_share, y - 0.2,
+    ax.errorbar(100 * d.biomineral_share, y - 0.18,
                 xerr=[100 * (d.biomineral_share - d.biomineral_wilson_lo), 100 * (d.biomineral_wilson_hi - d.biomineral_share)],
-                fmt="none", color="black", capsize=2.5, lw=1.0, label="Wilson 95% CI (biominerals)")
+                fmt="none", color="black", capsize=2, lw=0.8, capthick=0.8, label="Wilson 95% CI (biominerals)")
     for yy, v in zip(y, d.pdb_share):
-        ax.text(100 * v + 1.2, yy + 0.2, f"{100*v:.2f}%" if v > 0.995 else f"{100*v:.1f}%", va="center", fontsize=8)
+        lab_ = f"{100*v:.2f}%" if v > 0.995 else f"{100*v:.1f}%"
+        if v > 0.8:
+            ax.text(100 * v - 1.2, yy + 0.08, lab_, va="center", ha="right", fontsize=7.5, color="black")   # black on this green: contrast above 4.5:1
+        else:
+            ax.text(100 * v + 1.2, yy + 0.08, lab_, va="center", ha="left", fontsize=7.5)
     for yy, v, hi in zip(y, d.biomineral_share, d.biomineral_wilson_hi):
-        ax.text(100 * hi + 1.2, yy - 0.2, f"{100*v:.1f}%", va="center", fontsize=8)
-    ax.set_yticks(y); ax.set_yticklabels(labels, fontsize=9)
-    ax.set_xlim(0, 112); ax.set_xticks(range(0, 101, 20)); ax.set_xlabel("Share allowed by symmetry (%)")
-    ax.spines["bottom"].set_bounds(0, 100)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.36, -0.17), ncol=3, fontsize=8, columnspacing=1.0, handlelength=1.4)
+        ax.text(100 * hi + 1.5, yy - 0.18, f"{100*v:.1f}%", va="center", fontsize=7.5)
+    for yy, lab in zip(y, labels):
+        ax.text(0, yy + 0.24, lab, ha="left", va="bottom", fontsize=8)
+    ax.set_yticks([]); ax.spines["left"].set_visible(False)
+    ax.set_xlim(0, 100); ax.set_ylim(-0.42, n_ - 1 + 0.55)
+    ax.set_xticks(range(0, 101, 20)); ax.set_xlabel("Share allowed by symmetry (%)")
+    ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.17), ncol=1, handlelength=1.6, labelspacing=0.35)
     return fig
 
 
 for name, fn in [("Fig1_symmetry_classes_600dpi.png", figure1), ("Fig2_enamel_vs_synthetic_HAp_cells_600dpi.png", figure2),
-                 ("Fig3_symmetry_ladder_600dpi.png", figure3), ("Fig4_symmetry_allowed_properties_600dpi.png", figure4)]:
+                 ("Fig3_symmetry_allowed_properties_600dpi.png", figure_properties), ("Fig4_symmetry_ladder_600dpi.png", figure_ladder)]:
     finish(fn(), name)
 
 # ----------------------------------------------------------------------------
 # 8. Run summary and software versions
 # ----------------------------------------------------------------------------
-summary = dict(revision="R3", full_list=dict(n=n_ex, sohncke=e_s, noncentro_nonsohncke=e_n, centro=e_c, property_counts=EX_PROP,
+summary = dict(revision="R4 (v1.3.0)", full_list=dict(n=n_ex, sohncke=e_s, noncentro_nonsohncke=e_n, centro=e_c, property_counts=EX_PROP,
                                              list_decisions=DEC),
                pdb_non_sohncke_entries_after_follow_up=NS_FINAL,
                mineral_background=dict(source="RRUFF IMA Mineral List, 13 Dec 2026", species_with_space_group=BG_N, majority_rule=BG, sohncke_share=BG_S,

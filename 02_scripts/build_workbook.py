@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Supplementary Workbook S1 (Excel) from ../01_input and ../03_output. Revision R2, 12 Dec 2026.
+"""Build Supplementary Workbook S1 (Excel) from ../01_input and ../03_output. Version 1.3.0, 22 Dec 2026.
 
 Run after chiral_validation.py:   python build_workbook.py            (working copy, all sheets)
                                   python build_workbook.py --public   (leaves out the author's working sheets)
@@ -85,20 +85,20 @@ def col(df, name):
 # ------------------------------------------------------------------ README
 ws = wb.active; ws.title = "README"
 lines = [
-    ("Supplementary Workbook S1 - Chiral molecules, achiral space groups: a symmetry audit of protein crystals and biominerals (Kamaraj)", TITLE),
-    ("Statistics, reference check and symmetry-property audit. Revision R2, prepared 12 December 2026 after the review report of the same date.", BLACK),
+    ("Supplementary Workbook S1 - Chiral molecules, achiral space groups: protein crystals and biominerals compared (Kamaraj, Sánchez-Olmos, Sánchez-Cárdenas & Jenivi)", TITLE),
+    ("Statistics, reference check and symmetry-property audit. Version 1.3.0, 22 December 2026; it matches the manuscript prepared for Acta Crystallographica Section B.", BLACK),
     ("", BLACK),
     ("Colour code", BOLD),
     ("Blue text = input value taken from the manuscript or a database (edit these in 01_input, then rerun the scripts).", BLUE),
     ("Black text = formula or value computed by chiral_validation.py.", BLACK),
     ("Green text = formula that links to another sheet.", GREEN),
-    ("Yellow fill = something the author still has to fill in or confirm.", BLACK),
+    ("Yellow fill = something that needs attention (in References_Check: a reference that was not confirmed or was removed).", BLACK),
     ("", BLACK),
     ("Sheets", BOLD),
     ("Author_ToDo - what only the author can still do before submission, in priority order.", BLACK),
     ("Revision_Log_R2 - every change of this revision, keyed to the comments of the review report (M1-M9, minor 1-23).", BLACK),
     ("Revision_Log_R1 - the changes of the first revision (30 November 2026), kept for the record.", BLACK),
-    ("References_Check - all 64 references: 47 from the first revision and 17 added in R2, with the registry that confirmed each.", BLACK),
+    ("References_Check - every reference of the manuscript (71) with the registry that confirmed it, the final check of 22 December 2026 and what each cited claim was checked against; one reference removed after an erratum is kept and marked.", BLACK),
     ("Consistency_Checks - live arithmetic checks on the manuscript's numbers and the script-level checks (PASS/FAIL).", BLACK),
     ("Stats_Live - proportions with live Wilson and Clopper-Pearson 95% CIs and Cohen's h (change k or n and everything updates).", BLACK),
     ("Hypothesis_Tests - Fisher, exact binomial and exact Mann-Whitney tests; Holm adjustment over the three exploratory tests.", BLACK),
@@ -112,7 +112,7 @@ lines = [
     ("PDB_Input, COD_Input, Enamel_Input, Enamel_Raw_COD - the input data.", BLACK),
     ("Original_Outputs, COD_By_Class - what the files of the first analysis (06_original_scripts, 30 Nov 2026) give: cluster ties, download times, and COD entries by origin and class counted from the labelled table.", BLACK),
     ("PDB_PerGroup, PDB_PointGroups - PDB protein X-ray entries per space group and per point group (RCSB, 30 Nov 2026).", BLACK),
-    ("NonSohncke_PDB - the 69 PDB entries outside the Sohncke groups and the 2 with an unparsed symbol, classified from their deposition metadata (Supplementary Table S2).", BLACK),
+    ("NonSohncke_PDB - the 69 PDB entries outside the Sohncke groups and the 2 with an unparsed symbol, classified from their deposition metadata (cited in the paper as Supplementary Workbook S1, sheet NonSohncke_PDB).", BLACK),
     ("SpaceGroups_230 - every space group with its class and symmetry-allowed properties (gemmi 0.7.5).", BLACK),
     ("", BLACK),
     ("How to reproduce", BOLD),
@@ -123,7 +123,7 @@ lines = [
     ("Optional, needs internet: python fetch_original_data.py (refresh the PDB and COD inputs); python classify_non_sohncke_pdb.py; python check_references.py.", BLACK),
     ("", BLACK),
     ("What was and was not verified", BOLD),
-    ("References marked VERIFIED were matched in PubMed (30 Nov 2026) or resolved at Crossref (12 Dec 2026) and compared on first author, year, volume and first page. That confirms the citation, not what the paper says. The space groups of bassanite, monohydrocalcite and calcium carbonate hemihydrate were read from abstracts and AMCSD records, not from the full papers (Author_ToDo 2). No number in this workbook was typed by hand except the inputs in blue, each of which names its source.", BLACK),
+    ("On 22 December 2026 all 69 DOIs were resolved at Crossref and compared on authors, year, volume and pages, with retraction and correction notices; the two journal articles without a DOI were confirmed from the publisher or society page. Each cited claim was compared with the paper (full text, abstract, or title and database record, as stated in References_Check). No number in this workbook was typed by hand except the inputs in blue, each of which names its source.", BLACK),
 ]
 if PUBLIC:
     lines = [(t.replace(" (Author_ToDo 2)", ""), f) for t, f in lines if not t.startswith(("Author_ToDo", "Revision_Log"))]
@@ -153,8 +153,8 @@ if not PUBLIC:
 
 # ------------------------------------------------------------------ References
 refs = pd.read_csv(IN / "references_check.csv", dtype=str).fillna("")
-ws, r = df_sheet("References_Check", refs, [22, 60, 34, 30, 10, 10, 34, 55, 28, 60, 12],
-                 title="Reference and DOI verification (PubMed 30 Nov 2026; Crossref 12 Dec 2026)")
+ws, r = df_sheet("References_Check", refs, [22, 60, 34, 30, 10, 10, 34, 55, 28, 60, 12, 38, 22, 60],
+                 title="Reference and DOI verification (PubMed 30 Nov 2026; Crossref 12 Dec 2026; final check of all references and the claims they support, 22 Dec 2026)")
 sc_ = list(refs.columns).index("status") + 1
 for i in range(r + 1, r + 1 + len(refs)):
     c = ws.cell(row=i, column=sc_)
@@ -168,8 +168,10 @@ for k, (lab, crit) in enumerate([("First-revision references verified in PubMed"
                                   ("References with no DOI in Crossref", "NO DOI*")]):
     ws.cell(row=n1 + 3 + k, column=1, value=lab).font = BLACK
     ws.cell(row=n1 + 3 + k, column=2, value=f'=COUNTIF({L}{n0}:{L}{n1},"{crit}")').font = BLACK
-ws.cell(row=n1 + 8, column=1, value="All references").font = BLACK
-ws.cell(row=n1 + 8, column=2, value=f"=COUNTA(A{n0}:A{n1})").font = BLACK
+ws.cell(row=n1 + 8, column=1, value="All references in the manuscript").font = BLACK
+ws.cell(row=n1 + 8, column=2, value=f'=COUNTA(A{n0}:A{n1})-COUNTIF({L}{n0}:{L}{n1},"REMOVED*")').font = BLACK
+ws.cell(row=n1 + 9, column=1, value="Removed after the final check (erratum)").font = BLACK
+ws.cell(row=n1 + 9, column=2, value=f'=COUNTIF({L}{n0}:{L}{n1},"REMOVED*")').font = BLACK
 
 # ------------------------------------------------------------------ inputs
 pdb = pd.read_csv(IN / "pdb_counts_reported.csv")
