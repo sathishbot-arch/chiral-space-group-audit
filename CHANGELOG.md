@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 - 22 December 2026
+## 1.3.0 - 22 December 2026 (https://doi.org/10.5281/zenodo.25547287)
 
 Matches the manuscript prepared for Acta Crystallographica Section B. No input table, result
 table or statistic changes; all 94 consistency checks pass.
